@@ -5,380 +5,293 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0C3181">
-<title>Clube Fideliz — Planos para lojas (protótipo)</title>
+<title>Clube Fideliz para empresas de Águas Claras (protótipo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFF9F1;font-family:Nunito,system-ui,sans-serif;color:#14204F;-webkit-font-smoothing:antialiased}
-a{color:#3845C5}a:hover{color:#162898}
-h1,h2,h3,.hd{font-family:Urbanist,Nunito,sans-serif;letter-spacing:.01em}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px;box-sizing:border-box}
-.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.ck li{position:relative;padding-left:36px;font-size:15.5px;line-height:1.45;min-height:26px}
-.ck li::before{content:"";position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:#DCFCE7}
-.ck li::after{content:"";position:absolute;left:10px;top:5px;width:5px;height:10px;border-right:2.5px solid #16A34A;border-bottom:2.5px solid #16A34A;transform:rotate(45deg)}
-.ck b{color:#3845C5}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:16px;font-weight:800;font-size:16.5px;text-decoration:none;box-sizing:border-box;font-family:Nunito,sans-serif}
-.lj{background:linear-gradient(90deg,#FEA934,#E87026);color:#14204F;box-shadow:0 10px 24px rgba(232,112,38,0.28)}
-details{background:#FFFFFF;border:1px solid #ECE4D6;border-radius:18px;padding:20px 22px}
-summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;line-height:1;color:#E87026;font-weight:700}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;font-size:15.5px;line-height:1.65;color:#4F5683}
-.ac{background:linear-gradient(90deg,rgba(20,32,79,.96) 0%,rgba(20,32,79,.86) 45%,rgba(20,32,79,.45) 100%),url(img/aguas-claras.jpg) center/cover,#14204F}
-.mbar{display:none}
-.sec{padding-bottom:64px}
-@media (max-width:700px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5}h1{font-size:36px!important}.sec{padding-bottom:44px!important}h2{font-size:28px!important}}
+:root{--navy:#0C3181;--ink:#14204F;--deep:#081F57;--mut:#4F5683;--mut2:#6A7099;--sky:#C9D0F5;--bg:#F4F6FC;--line:#E3E7F5;--ok:#1E9E6A;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:Urbanist,Nunito,sans-serif;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:800;margin-bottom:18px}
+p.lead{font-size:18px;color:var(--mut);max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px Nunito,sans-serif;padding:17px 30px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-light{background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 24px rgba(12,49,129,.25)}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+/* topo */
+.top{position:relative;color:#fff;background:var(--deep);overflow:hidden;padding:0 0 64px}
+.top::before{content:"";position:absolute;inset:0;background:url(img/aguas-claras.jpg) center/cover;opacity:.28}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,31,87,.55),rgba(8,31,87,.92) 70%)}
+.top>*{position:relative;z-index:1}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:20px 22px}
+.bar img{height:34px}
+.proto{font-size:12px;color:var(--sky);border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:999px}
+.hero{padding-top:36px;display:grid;gap:40px;align-items:center}
+.hero .tag{background:rgba(255,255,255,.14);color:#fff;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;margin-bottom:18px}
+.hero p{font-size:19px;color:#DCE2FA;max-width:520px;margin-bottom:22px}
+.proof{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:10px 16px 10px 10px;border-radius:999px;margin-bottom:28px;font-weight:600}
+.proof b{white-space:nowrap;font-family:Urbanist;font-size:20px;background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px}
+.cta small{display:block;margin-top:12px;color:var(--sky);font-size:14px}
+.video{aspect-ratio:16/9;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;text-align:center;color:var(--sky);font-size:14px}
+.play{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 10px}
+.play::after{content:"";border-left:18px solid var(--navy);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+/* problema */
+.icons{display:flex;gap:14px;margin:28px 0}
+.icons span{width:58px;height:58px;border-radius:16px;background:var(--bg);display:grid;place-items:center;position:relative}
+.icons span::after{content:"";position:absolute;width:70%;height:2px;background:#B4BAD3;transform:rotate(-35deg)}
+.icons svg{width:28px;height:28px;stroke:#A3A9C6;fill:none;stroke-width:1.8}
+.strip{margin-top:32px;background:var(--navy);color:#fff;border-radius:var(--r);padding:26px 28px;font:700 clamp(20px,3.4vw,26px) Urbanist,sans-serif}
+/* como funciona */
+.how{background:var(--bg)}
+.steps{display:grid;gap:56px;margin-top:44px}
+.step{display:grid;gap:28px;align-items:center}
+.step .num{font-size:56px;font-weight:800;color:var(--sky)}
+.step h3{font-size:24px;font-weight:700;margin-top:4px}
+.phone{width:240px;margin:0 auto;background:var(--ink);border-radius:36px;padding:10px;box-shadow:0 24px 50px rgba(20,32,79,.25);position:relative}
+.screen{background:#fff;border-radius:28px;height:430px;overflow:hidden;font-size:13px}
+.sh{background:var(--navy);color:#fff;padding:22px 16px 16px;font:700 14px Urbanist}
+.sb{padding:16px}
+.illu{position:absolute;top:-12px;right:-14px;background:#fff;color:var(--mut2);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.big{font:800 30px Urbanist;color:var(--ok)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row i{font-style:normal;color:var(--mut2);font-size:11px;display:block}
+.pill{background:#E6F6EF;color:var(--ok);font-weight:700;font-size:11px;padding:3px 8px;border-radius:999px}
+.mb{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:12px;padding:12px;font-weight:700;margin-top:12px}
+.net{display:grid;gap:24px;align-items:center;margin-top:64px;background:#fff;border-radius:var(--r);padding:30px}
+.net p{font:700 clamp(20px,3.2vw,26px) Urbanist,sans-serif}
+.net svg{width:100%;max-width:300px;margin:0 auto;display:block}
+.note{margin-top:20px;color:var(--mut);font-size:15px;display:flex;gap:10px}
+.note b{color:var(--ok)}
+/* ganhos */
+.gain{background:#EAF0FF}
+.cards{display:grid;gap:16px;margin-top:36px}
+.gc{background:#fff;border-radius:var(--r);padding:28px}
+.gc .ic{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center;margin-bottom:18px}
+.gc .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.gc h3{font-size:21px;margin-bottom:8px}
+.gc p{color:var(--mut)}
+.extras{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mut);font-weight:600}
+.extras span{background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;color:var(--ink)}
+/* fundadores */
+.found{background:var(--deep);color:#fff;text-align:center}
+.found .tag{background:#fff;color:var(--navy);margin-bottom:22px}
+.found h2{font-size:clamp(32px,6vw,52px)}
+.found p.lead{color:#DCE2FA;margin:0 auto}
+.clock{display:flex;justify-content:center;gap:12px;margin:36px 0}
+.clock div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 10px;min-width:88px}
+.clock .num{font-size:40px;font-weight:800;display:block}
+.clock small{color:var(--sky);font-size:13px}
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{font:700 19px Urbanist,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:26px;color:var(--navy);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mut);margin-top:10px;max-width:680px}
+/* final */
+.final{background:var(--navy);color:#fff;text-align:center}
+.final p{color:#DCE2FA;font-size:18px;margin:0 auto 30px;max-width:520px}
+.final a.sec{display:block;margin-top:18px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--deep);color:var(--sky);text-align:center;padding:30px 22px;font-size:14px}
+footer img{height:28px;margin-bottom:10px}
+/* barra fixa */
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(20,32,79,.12);transform:translateY(110%);transition:transform .25s;z-index:20}
+.sticky.on{transform:none}
+.sticky .btn{width:100%}
+/* formulário */
+.modal{position:fixed;inset:0;background:rgba(8,31,87,.6);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.modal.on{display:flex}
+.box{background:#fff;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:28px 22px 32px;position:relative}
+.box h3{font-size:24px;margin-bottom:6px}
+.box p{color:var(--mut);margin-bottom:20px;font-size:15px}
+.box label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.box input,.box select{width:100%;font:16px Nunito,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.box input:focus,.box select:focus{outline:none;border-color:var(--navy)}
+.box .btn{width:100%;margin-top:22px}
+.x{position:absolute;top:14px;right:16px;background:var(--bg);border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--ink)}
+@media(min-width:860px){
+ .hero{grid-template-columns:1.05fr 1fr}
+ .step{grid-template-columns:1fr 1fr}
+ .step:nth-child(even) .phone{order:-1}
+ .net{grid-template-columns:1.3fr 1fr;padding:40px}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .modal{align-items:center}
+ .box{border-radius:24px}
+ .sticky{display:none}
+}
 </style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
 </head>
 <body>
-<div style="width: 100%; overflow-x: hidden">
 
-<section style="background: linear-gradient(180deg, #3845C5 0%, #162898 55%, #0C3181 100%); color: #FFFFFF; padding-bottom: 0">
-<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 26px; padding-bottom: 10px">
-<img src="img/logo-branca.png" alt="Clube Fideliz" style="height: 34px; width: auto">
-<span style="font-size: 12px; color: #C9D0F5; border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 999px">Protótipo</span>
-</div>
-<div class="wrap" style="padding-top: 28px; text-align: center">
-<div style="display: inline-block; background: #FEA934; color: #14204F; font-weight: 800; font-size: 13.5px; letter-spacing: 1.6px; padding: 9px 18px; border-radius: 999px">PARA LOJAS PARCEIRAS</div>
-<h1 style="margin: 20px auto 14px; max-width: 880px; font-size: 56px; line-height: 1.08; font-weight: 800">Seus clientes ganham cashback e voltam para comprar <span style="color: #FEA934">na sua loja</span></h1>
-<p style="margin: 0 auto 24px; max-width: 640px; font-size: 18px; line-height: 1.6; color: #DCE1FA">O Clube Fideliz é gratuito para quem compra. O cliente recebe 5% de volta e usa o saldo nas lojas parceiras da região. Veja os planos logo abaixo do vídeo</p>
-<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
-<a href="#planos" class="btn lj">Ver os planos</a>
-<a href="#como" class="btn" style="background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3)">Como funciona</a>
-</div>
-<div style="margin: 36px auto -72px; max-width: 900px; padding: 8px; border-radius: 26px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); position: relative; box-shadow: 0 40px 80px rgba(12,49,129,0.35)">
-<div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 20px; background: #0C3181; background-image: radial-gradient(circle at 25% 20%, rgba(254,169,52,0.28), rgba(12,49,129,0) 50%), radial-gradient(circle at 80% 90%, rgba(56,69,197,0.6), rgba(12,49,129,0) 55%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 16px; box-sizing: border-box">
-<div style="width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(135deg, #FEA934, #E87026); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 12px rgba(254,169,52,0.18)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FFFFFF"/></svg></div>
-<div class="hd" style="font-weight: 800; font-size: 20px">Conheça o clube em 40 segundos</div>
-<div style="font-size: 14px; color: #B9C2EE">Espaço do vídeo · YouTube ou Vimeo</div>
-</div>
-</div>
-</div>
+<!-- 1. TOPO -->
+<header class="top">
+ <div class="wrap bar"><img src="img/logo-branca.png" alt="Clube Fideliz"><span class="proto">Protótipo</span></div>
+ <div class="wrap hero">
+  <div>
+   <span class="tag">Para empresas de Águas Claras</span>
+   <h1>Seu cliente compra uma vez e não volta mais?</h1>
+   <p>Entre para a rede local de empresas que trabalham juntas para o cliente voltar.</p>
+   <div class="proof"><b>31 mil+</b>pessoas já cadastradas no clube</div>
+   <div class="cta"><button class="btn btn-light js-open" id="heroBtn">Quero ver os planos</button><small>Poucas vagas por segmento</small></div>
+  </div>
+  <div class="video"><div><div class="play"></div>Vídeo em produção</div></div>
+ </div>
+</header>
+
+<!-- 2. PROBLEMA -->
+<section>
+ <div class="wrap">
+  <h2>Fazer o cliente voltar sozinho sai caro</h2>
+  <div class="icons" aria-hidden="true">
+   <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>
+   <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>
+   <span><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span>
+  </div>
+  <p class="lead">Promoção no Instagram, cartão de carimbo, disparo no WhatsApp. Tudo isso custa tempo e dinheiro, e mesmo assim o cliente continua comprando em vários lugares da cidade.</p>
+  <div class="strip">Na rede, as empresas se ajudam a trazer esse cliente de volta.</div>
+ </div>
 </section>
 
-<section id="como" class="sec" style="padding: 120px 0 64px">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 52px; align-items: center">
-<div style="flex: 1 1 460px; min-width: 0">
-<div style="font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; color: #E87026">COMO FUNCIONA</div>
-<h2 style="margin: 10px 0 26px; font-size: 40px; line-height: 1.12; font-weight: 800">Simples para o cliente, sem trabalho para a sua equipe</h2>
-<div style="display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; gap: 18px"><div style="flex: 0 0 52px; height: 52px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE4D6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3845C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><div><h3 style="margin: 2px 0 6px; font-size: 19px; font-weight: 800">O cliente compra na sua loja</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5683">Ele é membro do clube, que é gratuito para quem compra, e pede a nota fiscal normalmente.</p></div></div>
-<div style="display: flex; gap: 18px"><div style="flex: 0 0 52px; height: 52px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE4D6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3845C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></div><div><h3 style="margin: 2px 0 6px; font-size: 19px; font-weight: 800">Lê o QR Code da nota e ganha 5%</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5683">O cashback cai na conta dele pelo app. A loja não lança nada à mão.</p></div></div>
-<div style="display: flex; gap: 18px"><div style="flex: 0 0 52px; height: 52px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE4D6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3845C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg></div><div><h3 style="margin: 2px 0 6px; font-size: 19px; font-weight: 800">Volta para usar o saldo</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F5683">O saldo vale em toda a rede da região e dura 3 meses, renovados a cada compra. Quem comprou no vizinho também pode vir gastar com você.</p></div></div>
-</div>
-</div>
-<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
-<div style="width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-shadow: 0 30px 60px rgba(20,32,79,0.10); border: 1px solid #ECE4D6; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px"><span class="hd" style="font-weight: 800; font-size: 16px">Exemplo de compra</span><span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FFF1DE; padding: 4px 10px; border-radius: 999px">Ilustração</span></div>
-<div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #F1EBE0; font-size: 16px"><span style="color: #4F5683">Compra na sua loja</span><strong>R$ 100,00</strong></div>
-<div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #F1EBE0; font-size: 16px"><span style="color: #4F5683">Cashback de 5%</span><strong style="color: #16A34A">+ R$ 5,00</strong></div>
-<div style="margin-top: 20px; background: linear-gradient(135deg, #3845C5, #0C3181); color: #FFFFFF; border-radius: 20px; padding: 22px">
-<div style="font-size: 13.5px; color: #C9D0F5">Saldo do cliente</div>
-<div class="hd" style="font-size: 36px; font-weight: 800; margin: 4px 0 10px">R$ 5,00</div>
-<div style="font-size: 14px; color: #DCE1FA; line-height: 1.5">Para gastar em qualquer loja parceira da região</div>
-</div>
-</div>
-</div>
-</div>
+<!-- 3. COMO FUNCIONA -->
+<section class="how">
+ <div class="wrap">
+  <h2>Como a rede faz o cliente voltar</h2>
+  <div class="steps">
+   <div class="step">
+    <div><span class="num">1</span><h3>O cliente compra numa empresa parceira e ganha cashback.</h3></div>
+    <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
+     <div class="sh">Clube Fideliz</div>
+     <div class="sb">
+      <div class="card" style="text-align:center"><div style="color:var(--mut2)">Você ganhou</div><div class="big">+ R$ 5,00</div><div>no Restaurante Exemplo</div></div>
+      <div class="card"><div class="row" style="border:0;padding:0"><span>Cupom fiscal escaneado</span><span class="pill">✓ Ok</span></div></div>
+      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo na rede</i><div style="font:800 22px Urbanist">R$ 12,40</div></div>
+     </div></div></div>
+   </div>
+   <div class="step">
+    <div><span class="num">2</span><h3>Esse saldo só pode ser usado dentro da rede.</h3></div>
+    <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
+     <div class="sh">Parceiros em Águas Claras</div>
+     <div class="sb">
+      <div class="row"><span>Restaurante Exemplo<i>Alimentação</i></span><span class="pill">5%</span></div>
+      <div class="row"><span>Pet Shop Exemplo<i>Pet</i></span><span class="pill">5%</span></div>
+      <div class="row"><span>Salão Exemplo<i>Beleza</i></span><span class="pill">5%</span></div>
+      <div class="row"><span>Mercado Exemplo<i>Supermercado</i></span><span class="pill">5%</span></div>
+      <div class="row"><span>Academia Exemplo<i>Saúde</i></span><span class="pill">5%</span></div>
+     </div></div></div>
+   </div>
+   <div class="step">
+    <div><span class="num">3</span><h3>Ele volta para gastar, na sua empresa ou numa parceira. E o cliente da parceira também passa a conhecer você.</h3></div>
+    <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
+     <div class="sh">Pet Shop Exemplo</div>
+     <div class="sb">
+      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo disponível</i><div style="font:800 26px Urbanist">R$ 12,40</div><div style="color:var(--mut2);font-size:12px">Válido por 3 meses, renovado a cada compra</div></div>
+      <div class="card"><div class="row" style="border:0;padding:0"><span>Banho e tosa</span><b>R$ 70,00</b></div><div class="row" style="border:0;padding:6px 0 0"><span>Saldo usado</span><b style="color:var(--ok)">– R$ 12,40</b></div></div>
+      <span class="mb">Usar saldo</span>
+     </div></div></div>
+   </div>
+  </div>
+  <div class="net">
+   <p>Quem almoça no seu restaurante também vai ao pet shop e ao salão. Na rede, cada um deles vira um caminho de volta até você.</p>
+   <svg viewBox="0 -24 300 284" aria-hidden="true">
+    <circle cx="150" cy="135" r="92" fill="none" stroke="#C9D0F5" stroke-width="3" stroke-dasharray="8 8"/>
+    <g font-family="Nunito" font-size="13" font-weight="700" text-anchor="middle" fill="#14204F">
+     <circle cx="150" cy="43" r="30" fill="#0C3181"/><text x="150" y="48" fill="#fff" font-size="20">🍽</text><text x="150" y="2" font-size="13">Restaurante</text>
+     <circle cx="70" cy="181" r="30" fill="#0C3181"/><text x="70" y="187" fill="#fff" font-size="20">🐾</text><text x="70" y="232">Pet shop</text>
+     <circle cx="230" cy="181" r="30" fill="#0C3181"/><text x="230" y="187" fill="#fff" font-size="20">✂</text><text x="230" y="232">Salão</text>
+     <circle cx="150" cy="135" r="26" fill="#1E9E6A"/><text x="150" y="141" fill="#fff" font-size="18">👤</text>
+    </g>
+   </svg>
+  </div>
+  <p class="note"><b>✓</b>Sua equipe não digita nada: o cliente escaneia o cupom fiscal no app. E o saldo vale por 3 meses, renovados a cada compra.</p>
+ </div>
 </section>
 
-<section class="sec" style="padding: 0 0 64px">
-<div class="wrap">
-<div class="ac" style="color: #FFFFFF; border-radius: 28px; padding: 56px 44px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; min-height: 320px; box-sizing: border-box">
-<div style="flex: 0 0 auto; width: 124px; height: 124px; border-radius: 50%; background: linear-gradient(135deg, #FEA934, #E87026); display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: 0 0 0 8px rgba(254,169,52,0.18)"><div class="hd" style="font-size: 13px; font-weight: 800; letter-spacing: 1.4px; line-height: 1.45; color: #14204F">LOJA<br>FUNDADORA<br>2026</div></div>
-<div style="flex: 1 1 420px; min-width: 0">
-<div style="font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; color: #FEA934">ÁGUAS CLARAS · ABERTURA EM 19/12</div>
-<h2 style="margin: 10px 0 12px; font-size: 32px; line-height: 1.15; font-weight: 800">Entre antes da abertura e chegue no dia 19 com o clube funcionando</h2>
-<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #C9D0F5">As primeiras lojas da região entram como fundadoras. Se a nossa equipe te mandou um código de fundador, guarde: ele vai ser pedido na contratação, logo depois de escolher o plano.</p>
-<div style="margin-top: 22px">
-<div style="font-size: 13px; font-weight: 700; color: #C9D0F5; margin-bottom: 10px">Faltam para a abertura</div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
-<div style="min-width: 74px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 12px; text-align: center"><div class="hd" style="font-size: 30px; font-weight: 800; line-height: 1.1; color: #FEA934"><span id="cd-d">0</span></div><div style="font-size: 12px; color: #C9D0F5">dias</div></div>
-<div style="min-width: 74px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 12px; text-align: center"><div class="hd" style="font-size: 30px; font-weight: 800; line-height: 1.1"><span id="cd-h">0</span></div><div style="font-size: 12px; color: #C9D0F5">horas</div></div>
-<div style="min-width: 74px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 10px 12px; text-align: center"><div class="hd" style="font-size: 30px; font-weight: 800; line-height: 1.1"><span id="cd-m">0</span></div><div style="font-size: 12px; color: #C9D0F5">minutos</div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<!-- 4. GANHOS -->
+<section class="gain">
+ <div class="wrap">
+  <h2>Na rede, você deixa de trabalhar sozinho</h2>
+  <div class="cards">
+   <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></div><h3>Clientes novos</h3><p>Membros da rede que ainda não conhecem sua empresa passam a ver suas ofertas no app.</p></div>
+   <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div><h3>Clientes voltando mais vezes</h3><p>Com saldo para gastar, o cliente tem um motivo concreto para voltar.</p></div>
+   <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Campanhas que você não faria sozinho</h3><p>Natal da rede, sorteios e datas especiais, com todas as empresas parceiras na mesma ação.</p></div>
+  </div>
+  <div class="extras">E ainda: <span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span></div>
+ </div>
 </section>
 
-<section id="planos" class="sec" style="padding: 0 0 64px">
-<div class="wrap">
-<div style="text-align: center; margin-bottom: 28px">
-<div style="font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; color: #E87026">PLANOS</div>
-<h2 style="margin: 12px 0 14px; font-size: 42px; font-weight: 800">Escolha como a sua loja entra no <span style="color: #E87026">Clube Fideliz</span></h2>
-<p style="margin: 0 auto; max-width: 600px; font-size: 17px; line-height: 1.6; color: #4F5683">A ativação é paga uma vez só, na contratação. Dá para trocar de plano depois, pela área da loja</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; align-items: stretch; padding-top: 16px">
-
-<div style="position: relative; background: #FFFFFF; border-radius: 28px; padding: 36px 26px 30px; border: 2.5px solid #E87026; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 24px 48px rgba(232,112,38,0.16)">
-<div style="position: absolute; top: -17px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #FEA934, #E87026); color: #14204F; font-weight: 800; font-size: 13px; letter-spacing: 1.6px; padding: 8px 18px; border-radius: 999px; white-space: nowrap">MAIS INDICADO</div>
-<h3 style="margin: 0; font-size: 30px; font-weight: 800">Bronze</h3>
-<div>
-<div style="display: flex; align-items: flex-start; gap: 4px; color: #0C3181"><span class="hd" style="font-size: 22px; font-weight: 800; margin-top: 12px">R$</span><span class="hd" style="font-size: 64px; font-weight: 800; line-height: 1">99</span><span style="display: flex; flex-direction: column; margin-top: 8px"><span class="hd" style="font-size: 24px; font-weight: 800">,90</span><span style="font-size: 14px; font-weight: 700; color: #6A7099">por mês</span></span></div>
-<div style="display: inline-block; margin-top: 8px; background: #FFF1DE; color: #8A3B0B; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 999px">Cerca de R$ 3,33 por dia</div>
-<div style="font-size: 15px; font-weight: 800; color: #B45309; margin-top: 8px">+ R$ 99,90 de ativação, uma vez</div>
-</div>
-<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #4F5683">Ideal para a loja de bairro que quer entrar no clube e ser vista pelos membros da região</p>
-<a href="https://app.clubefideliz.com.br/quero-participar.php" class="btn lj">Escolher o Bronze</a>
-<div style="border-top: 1px solid #ECE4D6; padding-top: 22px">
-<ul class="ck">
-<li>Voucher de cortesia para aniversariantes · <b>até 50 resgates por mês</b></li>
-<li>Anúncio no app para os membros · <b>1</b></li>
-<li>Prêmios · <b>até 2</b></li>
-<li>Página da loja</li>
-<li>Equipe no terminal · <b>1 administrador e 1 operador</b></li>
-<li>Campanhas e novidades · <b>1 por mês</b></li>
-<li>Painéis e indicações</li>
-<li>Notícias no app · <b>1 por ano</b></li>
-</ul>
-</div>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 28px; padding: 36px 26px 30px; border: 1px solid #ECE4D6; display: flex; flex-direction: column; gap: 20px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 800">Prata</h3>
-<div>
-<div style="display: flex; align-items: flex-start; gap: 4px; color: #0C3181"><span class="hd" style="font-size: 22px; font-weight: 800; margin-top: 12px">R$</span><span class="hd" style="font-size: 64px; font-weight: 800; line-height: 1">299</span><span style="display: flex; flex-direction: column; margin-top: 8px"><span class="hd" style="font-size: 24px; font-weight: 800">,90</span><span style="font-size: 14px; font-weight: 700; color: #6A7099">por mês</span></span></div>
-<div style="font-size: 15px; font-weight: 800; color: #B45309; margin-top: 6px">+ R$ 199,90 de ativação, uma vez</div>
-</div>
-<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #4F5683">Ideal para quem já tem movimento e quer fazer o cliente voltar com mais frequência</p>
-<a href="https://app.clubefideliz.com.br/quero-participar.php" class="btn" style="background: #EEF0FC; color: #3845C5">Escolher o Prata</a>
-<div style="border-top: 1px solid #ECE4D6; padding-top: 22px">
-<div style="font-size: 14px; font-weight: 800; color: #E87026; margin-bottom: 14px">Tudo do Bronze, mais</div>
-<ul class="ck">
-<li>Vouchers <b>ilimitados</b></li>
-<li>Prêmios · <b>até 5</b></li>
-<li>Equipe no terminal · <b>1 administrador e 2 operadores</b></li>
-<li>Campanhas e novidades · <b>2 por mês</b></li>
-<li>Ofertas na vitrine do app</li>
-<li>Avisos ao cliente · <b>12 por ano</b></li>
-<li>Banner no app · <b>30 dias</b></li>
-<li>Marketing da loja e campanha com parceiros · <b>1 por ano</b></li>
-<li>Programa de indicação</li>
-</ul>
-</div>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 28px; padding: 36px 26px 30px; border: 1px solid #ECE4D6; display: flex; flex-direction: column; gap: 20px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 800">Platina</h3>
-<div>
-<div style="display: flex; align-items: flex-start; gap: 4px; color: #0C3181"><span class="hd" style="font-size: 22px; font-weight: 800; margin-top: 12px">R$</span><span class="hd" style="font-size: 64px; font-weight: 800; line-height: 1">499</span><span style="display: flex; flex-direction: column; margin-top: 8px"><span class="hd" style="font-size: 24px; font-weight: 800">,90</span><span style="font-size: 14px; font-weight: 700; color: #6A7099">por mês</span></span></div>
-<div style="font-size: 15px; font-weight: 800; color: #B45309; margin-top: 6px">+ R$ 199,90 de ativação, uma vez</div>
-</div>
-<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #4F5683">Ideal para a loja com equipe maior e clientes de perfis diferentes</p>
-<a href="https://app.clubefideliz.com.br/quero-participar.php" class="btn" style="background: #EEF0FC; color: #3845C5">Escolher o Platina</a>
-<div style="border-top: 1px solid #ECE4D6; padding-top: 22px">
-<div style="font-size: 14px; font-weight: 800; color: #E87026; margin-bottom: 14px">Tudo do Prata, mais</div>
-<ul class="ck">
-<li>Posts na plataforma de marketing · <b>4 por mês</b></li>
-<li>Públicos e tags para falar com cada grupo</li>
-<li>Prêmios · <b>até 10</b></li>
-<li>Equipe no terminal · <b>2 administradores e 3 operadores</b></li>
-<li>Campanhas · <b>3 por mês</b></li>
-<li>Novidades da loja · <b>4 por mês</b></li>
-<li>Notícias no app · <b>4 por ano</b></li>
-</ul>
-</div>
-</div>
-
-<div style="background: #FFFFFF; border-radius: 28px; padding: 36px 26px 30px; border: 1px solid #ECE4D6; display: flex; flex-direction: column; gap: 20px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 800">Ouro</h3>
-<div>
-<div style="display: flex; align-items: flex-start; gap: 4px; color: #0C3181"><span class="hd" style="font-size: 22px; font-weight: 800; margin-top: 12px">R$</span><span class="hd" style="font-size: 64px; font-weight: 800; line-height: 1">699</span><span style="display: flex; flex-direction: column; margin-top: 8px"><span class="hd" style="font-size: 24px; font-weight: 800">,90</span><span style="font-size: 14px; font-weight: 700; color: #6A7099">por mês</span></span></div>
-<div style="font-size: 15px; font-weight: 800; color: #B45309; margin-top: 6px">+ R$ 199,90 de ativação, uma vez</div>
-</div>
-<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #4F5683">Ideal para quem quer vender pelo app e ter um programa de pontos</p>
-<a href="https://app.clubefideliz.com.br/quero-participar.php" class="btn" style="background: #EEF0FC; color: #3845C5">Escolher o Ouro</a>
-<div style="border-top: 1px solid #ECE4D6; padding-top: 22px">
-<div style="font-size: 14px; font-weight: 800; color: #E87026; margin-bottom: 14px">Tudo do Platina, mais</div>
-<ul class="ck">
-<li>Venda no marketplace do app</li>
-<li>Programa de pontos por produto</li>
-<li>Prêmios · <b>até 20</b></li>
-<li>Equipe no terminal · <b>2 administradores e 4 operadores</b></li>
-<li>Campanhas · <b>4 por mês</b></li>
-<li>Novidades da loja · <b>8 por mês</b></li>
-<li>Notícias no app · <b>6 por ano</b></li>
-</ul>
-</div>
-</div>
-
-</div>
-<div style="margin-top: 22px; background: #FFFFFF; border: 1px solid #ECE4D6; border-radius: 20px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: center; font-size: 15px">
-<strong style="color: #E87026">Em todos os planos</strong><span>Cashback pelo cupom fiscal</span><span>Vouchers de cortesia e de desconto</span><span>Terminal de baixa na loja</span><span>A loja no app da região</span>
-</div>
-</div>
+<!-- 5. FUNDADORES -->
+<section class="found">
+ <div class="wrap">
+  <span class="tag">Lançamento em Águas Claras: 19 de dezembro</span>
+  <h2>Seu concorrente pode entrar antes de você</h2>
+  <p class="lead">Cada cidade tem um número limitado de vagas por segmento. Quem entra antes do lançamento garante a vaga e as condições de fundador.</p>
+  <div class="clock"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div></div>
+  <button class="btn btn-light js-open">Quero ver os planos</button>
+ </div>
 </section>
 
-<section class="sec" style="padding: 0 0 64px">
-<div class="wrap">
-<h2 style="margin: 0 0 22px; font-size: 30px; font-weight: 800">Os planos lado a lado</h2>
-<div style="background: #FFFFFF; border-radius: 22px; border: 1px solid #ECE4D6; overflow: hidden">
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-family: Urbanist, sans-serif; font-weight: 800; font-size: 16px; border-bottom: 1px solid #ECE4D6">
-<div style="padding: 16px 6px; background: linear-gradient(90deg, #FEA934, #E87026); color: #14204F">Bronze</div><div style="padding: 16px 6px">Prata</div><div style="padding: 16px 6px">Platina</div><div style="padding: 16px 6px">Ouro</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Mensalidade</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">R$ 99,90</div><div style="padding: 6px 6px 14px">R$ 299,90</div><div style="padding: 6px 6px 14px">R$ 499,90</div><div style="padding: 6px 6px 14px">R$ 699,90</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Ativação (uma vez)</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">R$ 99,90</div><div style="padding: 6px 6px 14px">R$ 199,90</div><div style="padding: 6px 6px 14px">R$ 199,90</div><div style="padding: 6px 6px 14px">R$ 199,90</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Prêmios</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">2</div><div style="padding: 6px 6px 14px">5</div><div style="padding: 6px 6px 14px">10</div><div style="padding: 6px 6px 14px">20</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Equipe no terminal (administradores + operadores)</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">1 + 1</div><div style="padding: 6px 6px 14px">1 + 2</div><div style="padding: 6px 6px 14px">2 + 3</div><div style="padding: 6px 6px 14px">2 + 4</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Campanhas por mês</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">1</div><div style="padding: 6px 6px 14px">2</div><div style="padding: 6px 6px 14px">3</div><div style="padding: 6px 6px 14px">4</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Novidades da loja por mês</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">1</div><div style="padding: 6px 6px 14px">2</div><div style="padding: 6px 6px 14px">4</div><div style="padding: 6px 6px 14px">8</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Notícias no app por ano</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">1</div><div style="padding: 6px 6px 14px">2</div><div style="padding: 6px 6px 14px">4</div><div style="padding: 6px 6px 14px">6</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Página da loja, painéis e indicações</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">✓</div><div style="padding: 6px 6px 14px">✓</div><div style="padding: 6px 6px 14px">✓</div><div style="padding: 6px 6px 14px">✓</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Ofertas na vitrine do app</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">—</div><div style="padding: 6px 6px 14px">✓</div><div style="padding: 6px 6px 14px">✓</div><div style="padding: 6px 6px 14px">✓</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Públicos e tags</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">—</div><div style="padding: 6px 6px 14px">—</div><div style="padding: 6px 6px 14px">✓</div><div style="padding: 6px 6px 14px">✓</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Venda no marketplace</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">—</div><div style="padding: 6px 6px 14px">—</div><div style="padding: 6px 6px 14px">—</div><div style="padding: 6px 6px 14px">✓</div>
-</div>
-</div>
-
-<div style="border-bottom: 1px solid #F1EBE0">
-<div style="font-size: 13.5px; font-weight: 700; color: #6A7099; padding: 14px 16px 4px">Programa de pontos</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; font-size: 15.5px; font-weight: 700">
-<div style="padding: 6px 6px 14px; background: #FFF4E6; color: #14204F; font-weight: 800">—</div><div style="padding: 6px 6px 14px">—</div><div style="padding: 6px 6px 14px">—</div><div style="padding: 6px 6px 14px">✓</div>
-</div>
-</div>
-
-</div>
-</div>
+<!-- 6. PERGUNTAS -->
+<section class="faq">
+ <div class="wrap">
+  <h2>Perguntas rápidas</h2>
+  <details><summary>O cashback vale só na minha empresa?</summary><p>Não. O saldo pode ser usado em todas as empresas parceiras da rede local. É assim que chega até você o cliente que comprou num parceiro.</p></details>
+  <details><summary>Como recebo o material para a minha empresa?</summary><p>O QR Code e o material de balcão ficam na seção Materiais do app. Você baixa, imprime e coloca no balcão, e depois a equipe do clube confirma com você se está tudo certo.</p></details>
+  <details><summary>Posso mudar de plano depois?</summary><p>Pode. É só pedir a troca na área da empresa, e o clube confirma.</p></details>
+ </div>
 </section>
 
-<section class="sec" style="padding: 0 0 64px">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 44px">
-<div style="flex: 1 1 300px; min-width: 0">
-<div style="font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; color: #E87026">COMPLEMENTOS</div>
-<h2 style="margin: 12px 0 0; font-size: 34px; line-height: 1.15; font-weight: 800">Para somar a qualquer plano, quando quiser</h2>
-</div>
-<div style="flex: 2 1 520px; min-width: 0; background: #FFFFFF; border-radius: 24px; border: 1px solid #ECE4D6; padding: 0 26px">
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid #F1EBE0"><div><div class="hd" style="font-weight: 800; font-size: 18px">Venda no marketplace</div><div style="font-size: 15px; color: #4F5683; margin-top: 4px">Ofertas à venda no app, com pagamento dividido na hora</div></div><div style="font-weight: 800; color: #0C3181; white-space: nowrap">R$ 200/mês</div></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid #F1EBE0"><div><div class="hd" style="font-weight: 800; font-size: 18px">Programa próprio</div><div style="font-size: 15px; color: #4F5683; margin-top: 4px">Fidelidade só da sua loja, separada do programa da região</div></div><div style="font-weight: 800; color: #0C3181; white-space: nowrap">R$ 200/mês</div></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid #F1EBE0"><div><div class="hd" style="font-weight: 800; font-size: 18px">App com a marca da loja</div><div style="font-size: 15px; color: #4F5683; margin-top: 4px">O app do cliente com as cores e a logo da sua loja</div></div><div style="font-weight: 800; color: #0C3181; white-space: nowrap">R$ 200/mês</div></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 22px 0"><div><div class="hd" style="font-weight: 800; font-size: 18px">Página da loja</div><div style="font-size: 15px; color: #4F5683; margin-top: 4px">Página completa no app, com endereço, horário, mapa, ofertas e prêmios</div></div><div style="font-weight: 800; color: #0C3181; white-space: nowrap">R$ 20, único</div></div>
-</div>
-</div>
+<!-- 7. CHAMADA FINAL -->
+<section class="final">
+ <div class="wrap">
+  <h2>Garanta a vaga da sua empresa antes do lançamento</h2>
+  <p>Informe CNPJ, segmento, e-mail e telefone e veja os planos na hora.</p>
+  <button class="btn btn-light js-open">Quero ver os planos</button>
+  <a class="sec" href="https://wa.me/5561984505000" target="_blank" rel="noopener">Ainda tenho dúvidas</a>
+ </div>
 </section>
 
-<section class="sec" style="padding: 0 0 64px">
-<div class="wrap" style="max-width: 820px">
-<div style="text-align: center; margin-bottom: 26px">
-<div style="font-size: 13.5px; font-weight: 800; letter-spacing: 1.6px; color: #E87026">DÚVIDAS</div>
-<h2 style="margin: 12px 0 0; font-size: 34px; font-weight: 800">Perguntas frequentes</h2>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<details><summary>Como uso o código de fundador?</summary><p>Depois de escolher o plano, digite no campo "Código de fundador" o código que a nossa equipe te mandou pelo WhatsApp. A condição fica registrada no cadastro da loja.</p></details>
-<details><summary>Quanto eu pago para entrar?</summary><p>A ativação é paga uma vez só, na contratação: R$ 99,90 no Bronze e R$ 199,90 nos outros planos. Depois, a mensalidade vence todo mês.</p></details>
-<details><summary>Como pago a mensalidade?</summary><p>Por Pix, boleto ou cartão. A fatura aparece todo mês na área da loja, com o vencimento e o botão para pagar.</p></details>
-<details><summary>Entrei no meio do mês. Pago o mês inteiro?</summary><p>Não. No primeiro mês você paga só os dias que faltam.</p></details>
-<details><summary>O cashback vale só na minha loja?</summary><p>Não. O saldo vale em todas as lojas parceiras da região, e é isso que traz para a sua loja clientes que compraram no vizinho.</p></details>
-<details><summary>Como recebo o material da loja?</summary><p>O QR Code e o material de balcão ficam na seção Materiais do aplicativo. Você baixa, imprime e instala, e a nossa equipe confirma com você que está tudo certo.</p></details>
-<details><summary>Posso mudar de plano depois?</summary><p>Sim. Você pede a troca pela área da loja e o clube confirma.</p></details>
-</div>
-</div>
-</section>
+<footer><img src="img/logo-branca.png" alt="Clube Fideliz"><div>Apaixonado por Clientes</div></footer>
 
-<section class="sec" style="padding: 0 0 64px">
-<div class="wrap">
-<div style="background: linear-gradient(135deg, #3845C5, #0C3181); color: #FFFFFF; border-radius: 30px; padding: 60px 30px; text-align: center">
-<h2 style="margin: 0 auto 14px; max-width: 660px; font-size: 38px; line-height: 1.12; font-weight: 800">Coloque sua loja no clube <span style="color: #FEA934">antes da abertura</span></h2>
-<p style="margin: 0 auto 30px; max-width: 520px; font-size: 17.5px; line-height: 1.6; color: #DCE1FA">Escolha o plano, use o seu código de fundador e chegue no dia 19 de dezembro pronto para receber os membros</p>
-<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
-<a href="#planos" class="btn lj">Escolher meu plano</a>
-<a href="https://wa.me/5561984505000" class="btn" style="background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3)">Prefiro conversar</a>
-</div>
-</div>
-</div>
-</section>
+<div class="sticky" id="sticky"><button class="btn btn-navy js-open">Quero ver os planos</button></div>
 
-<footer style="background: #0C3181; color: #C9D0F5; padding: 30px 0 100px">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: space-between; align-items: center; font-size: 15px">
-<div><strong style="color: #FFFFFF">Clube Fideliz</strong> · Apaixonado por Clientes</div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap; font-weight: 800">
-<a href="https://wa.me/5561984505000" style="color: #FEA934; text-decoration: none">(61) 98450-5000</a>
-<a href="https://instagram.com/clubefideliz" style="color: #FEA934; text-decoration: none">@clubefideliz</a>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <form class="box" id="form">
+  <button type="button" class="x" id="close" aria-label="Fechar">×</button>
+  <h3 id="mt">Veja os planos para a sua empresa</h3>
+  <p>Leva menos de um minuto.</p>
+  <label for="f1">CNPJ</label><input id="f1" required inputmode="numeric" placeholder="00.000.000/0000-00">
+  <label for="f2">Segmento</label>
+  <select id="f2" required><option value="">Escolha</option><option>Alimentação</option><option>Supermercado</option><option>Beleza e estética</option><option>Saúde e academia</option><option>Pet</option><option>Moda e calçados</option><option>Serviços</option><option>Outro</option></select>
+  <label for="f3">E-mail</label><input id="f3" type="email" required placeholder="voce@empresa.com.br">
+  <label for="f4">Telefone</label><input id="f4" type="tel" required inputmode="tel" placeholder="(61) 90000-0000">
+  <button class="btn btn-navy" type="submit">Ver os planos</button>
+ </form>
 </div>
-</div>
-</footer>
 
-<div class="mbar"><a href="#planos" class="btn lj" style="width: 100%">Ver os planos</a></div>
-
-</div>
 <script>
 (function(){
-  var alvo=new Date('2026-12-19T00:00:00-03:00').getTime();
-  function tick(){
-    var min=Math.floor(Math.max(0,alvo-Date.now())/60000);
-    document.getElementById('cd-d').textContent=Math.floor(min/1440);
-    document.getElementById('cd-h').textContent=Math.floor((min%1440)/60);
-    document.getElementById('cd-m').textContent=min%60;
-  }
-  tick(); setInterval(tick,30000);
+ var alvo=new Date('2026-12-19T00:00:00-03:00').getTime();
+ function tick(){var m=Math.floor(Math.max(0,alvo-Date.now())/60000);
+  document.getElementById('cd-d').textContent=Math.floor(m/1440);
+  document.getElementById('cd-h').textContent=Math.floor(m%1440/60);
+  document.getElementById('cd-m').textContent=m%60;}
+ tick();setInterval(tick,30000);
+ var modal=document.getElementById('modal');
+ document.querySelectorAll('.js-open').forEach(function(b){b.addEventListener('click',function(){modal.classList.add('on');document.getElementById('f1').focus();});});
+ document.getElementById('close').onclick=function(){modal.classList.remove('on');};
+ modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('on');});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('on');});
+ // protótipo: não salva dados; leva para a página de planos atual
+ document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();location.href='https://app.clubefideliz.com.br/pacotes.php';});
+ var hero=document.getElementById('heroBtn'),st=document.getElementById('sticky');
+ new IntersectionObserver(function(en){st.classList.toggle('on',!en[0].isIntersecting);}).observe(hero);
 })();
 </script>
 </body>
