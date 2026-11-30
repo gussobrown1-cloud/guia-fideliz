@@ -35,7 +35,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:620px}
 .hero{padding-top:36px;display:grid;gap:40px;align-items:center}
 .hero .tag{background:rgba(255,255,255,.14);color:#fff;margin-bottom:20px}
 .hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;margin-bottom:18px}
-.hero p{font-size:19px;color:#DCE2FA;max-width:520px;margin-bottom:22px}
+.hero p{font-size:19px;color:#DCE2FA;max-width:520px;margin-bottom:28px}
 .proof{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:10px 16px 10px 10px;border-radius:999px;margin-bottom:28px;font-weight:600}
 .proof b{white-space:nowrap;font-family:Urbanist;font-size:20px;background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px}
 .cta small{display:block;margin-top:12px;color:var(--sky);font-size:14px}
@@ -158,6 +158,7 @@ footer img{height:28px;margin-bottom:10px}
 @keyframes op{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:400px){.clock .num{font-size:32px}.clock div{min-width:66px;padding:14px 6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.step .sb .row,.step .sb .card,#st3 .card .row+.row{opacity:1!important;transform:none!important}.icons span::after{width:70%}}
+.p31{margin-top:28px;font-size:17px;color:var(--mut)}.p31 b{font-family:Urbanist;font-size:22px;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -168,9 +169,8 @@ footer img{height:28px;margin-bottom:10px}
  <div class="wrap hero">
   <div>
    <span class="tag">Para empresas de Águas Claras</span>
-   <h1>Seu cliente compra uma vez e não volta mais?</h1>
-   <p>Entre para a rede local de empresas que trabalham juntas para o cliente voltar.</p>
-   <div class="proof"><b><span id="n31">31</span> mil+</b>pessoas já cadastradas no clube</div>
+   <h1>Sua empresa dentro de uma rede que faz o cliente voltar</h1>
+   <p>Cashback, prêmios, campanhas e pós-venda, com empresas parceiras da sua cidade trabalhando juntas para o cliente comprar de novo.</p>
    <div class="cta"><button class="btn btn-light js-open shine" id="heroBtn">Quero ver os planos</button><small>Poucas vagas por segmento</small></div>
   </div>
   <div class="video"><div><div class="play"></div>Vídeo em produção</div></div>
@@ -255,6 +255,7 @@ footer img{height:28px;margin-bottom:10px}
    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Campanhas que você não faria sozinho</h3><p>Natal da rede, sorteios e datas especiais, com todas as empresas parceiras na mesma ação.</p></div>
   </div>
   <div class="extras"><span class="lbl">E ainda:</span><div class="mq"><div class="track"><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span></div></div></div>
+  <p class="p31" id="p31">O clube já tem mais de <b><span id="n31">31</span> mil</b> pessoas cadastradas.</p>
  </div>
 </section>
 
@@ -313,10 +314,9 @@ footer img{height:28px;margin-bottom:10px}
  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function brl(v){return v.toFixed(2).replace('.',',');}
  function count(el,a,b,ms,f){if(calm){el.textContent=f(b);return;}var t0=null;function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);el.textContent=f(a+(b-a)*k);if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
- count(document.getElementById('n31'),0,31,1600,function(v){return Math.round(v);});
- var acts={st1:function(){count(document.getElementById('amt1'),0,5,1200,brl);},st3:function(){setTimeout(function(){count(document.getElementById('bal3'),12.4,0,1100,brl);},1500);}};
+ var acts={p31:function(){count(document.getElementById('n31'),0,31,1400,function(v){return Math.round(v);});},st1:function(){count(document.getElementById('amt1'),0,5,1200,brl);},st3:function(){setTimeout(function(){count(document.getElementById('bal3'),12.4,0,1100,brl);},1500);}};
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');if(acts[e.target.id])acts[e.target.id]();io.unobserve(e.target);});},{threshold:.2});
- document.querySelectorAll('.hero>*,section h2,section .lead,.icons,.strip,.step,.net,.note,.gc,.extras,.found .tag,.clock,.found .btn,.faq details,.final p,.final .btn').forEach(function(el){
+ document.querySelectorAll('.hero>*,section h2,section .lead,.icons,.strip,.step,.net,.note,.gc,.extras,.p31,.found .tag,.clock,.found .btn,.faq details,.final p,.final .btn').forEach(function(el){
   if(!el.classList.contains('step'))el.classList.add('rv');
   var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(el.classList.contains('gc')||el.parentNode.classList.contains('hero')?sib*.12:0)+'s';
   io.observe(el);});
