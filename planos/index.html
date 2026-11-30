@@ -126,6 +126,38 @@ footer img{height:28px;margin-bottom:10px}
  .box{border-radius:24px}
  .sticky{display:none}
 }
+
+/* animações */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.strip.rv{transform:translateX(-40px)}.strip.rv.in{transform:none}
+.top::before{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1)}}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(12,49,129,.18),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite 1.5s}
+@keyframes sh{0%,70%{left:-60%}100%{left:130%}}
+.icons span::after{width:0;transition:width .45s ease}
+.icons.in span::after{width:70%}
+.icons.in span:nth-child(1)::after{transition-delay:.4s}.icons.in span:nth-child(2)::after{transition-delay:.8s}.icons.in span:nth-child(3)::after{transition-delay:1.2s}
+.step .sb .row,.step .sb .card{opacity:0;transform:translateX(22px);transition:opacity .5s,transform .5s}
+.step.in .sb .row,.step.in .sb .card{opacity:1;transform:none}
+.step.in .sb>:nth-child(1){transition-delay:.35s}.step.in .sb>:nth-child(2){transition-delay:.55s}.step.in .sb>:nth-child(3){transition-delay:.75s}.step.in .sb>:nth-child(4){transition-delay:.95s}.step.in .sb>:nth-child(5){transition-delay:1.15s}
+.step .card .row{opacity:1;transform:none}
+#st3 .card .row+.row{opacity:0;transition:opacity .5s 1.6s}#st3.in .card .row+.row{opacity:1}
+.phone{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.extras{display:block}.extras .lbl{display:block;margin-bottom:10px}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:mq 22s linear infinite}
+.track span{white-space:nowrap}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+.clock{gap:8px}.clock div{min-width:72px;overflow:hidden}
+.clock .num.flip{animation:fp .4s ease}
+@keyframes fp{from{transform:translateY(-60%);opacity:0}}
+.faq details[open] p{animation:op .35s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:400px){.clock .num{font-size:32px}.clock div{min-width:66px;padding:14px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.step .sb .row,.step .sb .card,#st3 .card .row+.row{opacity:1!important;transform:none!important}.icons span::after{width:70%}}
 </style>
 </head>
 <body>
@@ -138,8 +170,8 @@ footer img{height:28px;margin-bottom:10px}
    <span class="tag">Para empresas de Águas Claras</span>
    <h1>Seu cliente compra uma vez e não volta mais?</h1>
    <p>Entre para a rede local de empresas que trabalham juntas para o cliente voltar.</p>
-   <div class="proof"><b>31 mil+</b>pessoas já cadastradas no clube</div>
-   <div class="cta"><button class="btn btn-light js-open" id="heroBtn">Quero ver os planos</button><small>Poucas vagas por segmento</small></div>
+   <div class="proof"><b><span id="n31">31</span> mil+</b>pessoas já cadastradas no clube</div>
+   <div class="cta"><button class="btn btn-light js-open shine" id="heroBtn">Quero ver os planos</button><small>Poucas vagas por segmento</small></div>
   </div>
   <div class="video"><div><div class="play"></div>Vídeo em produção</div></div>
  </div>
@@ -164,12 +196,12 @@ footer img{height:28px;margin-bottom:10px}
  <div class="wrap">
   <h2>Como a rede faz o cliente voltar</h2>
   <div class="steps">
-   <div class="step">
+   <div class="step" id="st1">
     <div><span class="num">1</span><h3>O cliente compra numa empresa parceira e ganha cashback.</h3></div>
     <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
      <div class="sh">Clube Fideliz</div>
      <div class="sb">
-      <div class="card" style="text-align:center"><div style="color:var(--mut2)">Você ganhou</div><div class="big">+ R$ 5,00</div><div>no Restaurante Exemplo</div></div>
+      <div class="card" style="text-align:center"><div style="color:var(--mut2)">Você ganhou</div><div class="big">+ R$ <span id="amt1">5,00</span></div><div>no Restaurante Exemplo</div></div>
       <div class="card"><div class="row" style="border:0;padding:0"><span>Cupom fiscal escaneado</span><span class="pill">✓ Ok</span></div></div>
       <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo na rede</i><div style="font:800 22px Urbanist">R$ 12,40</div></div>
      </div></div></div>
@@ -186,12 +218,12 @@ footer img{height:28px;margin-bottom:10px}
       <div class="row"><span>Academia Exemplo<i>Saúde</i></span><span class="pill">5%</span></div>
      </div></div></div>
    </div>
-   <div class="step">
+   <div class="step" id="st3">
     <div><span class="num">3</span><h3>Ele volta para gastar, na sua empresa ou numa parceira. E o cliente da parceira também passa a conhecer você.</h3></div>
     <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
      <div class="sh">Pet Shop Exemplo</div>
      <div class="sb">
-      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo disponível</i><div style="font:800 26px Urbanist">R$ 12,40</div><div style="color:var(--mut2);font-size:12px">Válido por 3 meses, renovado a cada compra</div></div>
+      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo disponível</i><div style="font:800 26px Urbanist">R$ <span id="bal3">12,40</span></div><div style="color:var(--mut2);font-size:12px">Válido por 3 meses, renovado a cada compra</div></div>
       <div class="card"><div class="row" style="border:0;padding:0"><span>Banho e tosa</span><b>R$ 70,00</b></div><div class="row" style="border:0;padding:6px 0 0"><span>Saldo usado</span><b style="color:var(--ok)">– R$ 12,40</b></div></div>
       <span class="mb">Usar saldo</span>
      </div></div></div>
@@ -200,12 +232,12 @@ footer img{height:28px;margin-bottom:10px}
   <div class="net">
    <p>Quem almoça no seu restaurante também vai ao pet shop e ao salão. Na rede, cada um deles vira um caminho de volta até você.</p>
    <svg viewBox="0 -24 300 284" aria-hidden="true">
-    <circle cx="150" cy="135" r="92" fill="none" stroke="#C9D0F5" stroke-width="3" stroke-dasharray="8 8"/>
+    <path id="ring" d="M150 43A92 92 0 1 1 149.9 43Z" fill="none" stroke="#C9D0F5" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.2s" repeatCount="indefinite"/></path>
     <g font-family="Nunito" font-size="13" font-weight="700" text-anchor="middle" fill="#14204F">
      <circle cx="150" cy="43" r="30" fill="#0C3181"/><text x="150" y="48" fill="#fff" font-size="20">🍽</text><text x="150" y="2" font-size="13">Restaurante</text>
      <circle cx="70" cy="181" r="30" fill="#0C3181"/><text x="70" y="187" fill="#fff" font-size="20">🐾</text><text x="70" y="232">Pet shop</text>
      <circle cx="230" cy="181" r="30" fill="#0C3181"/><text x="230" y="187" fill="#fff" font-size="20">✂</text><text x="230" y="232">Salão</text>
-     <circle cx="150" cy="135" r="26" fill="#1E9E6A"/><text x="150" y="141" fill="#fff" font-size="18">👤</text>
+     <circle cx="150" cy="135" r="34" fill="#EAF0FF"/><text x="150" y="131" font-size="12" fill="#0C3181">Rede</text><text x="150" y="146" font-size="12" fill="#0C3181">local</text></g><g><circle r="13" fill="#1E9E6A"/><text y="5" text-anchor="middle" font-size="13">👤</text><animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#ring"/></animateMotion>
     </g>
    </svg>
   </div>
@@ -222,7 +254,7 @@ footer img{height:28px;margin-bottom:10px}
    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div><h3>Clientes voltando mais vezes</h3><p>Com saldo para gastar, o cliente tem um motivo concreto para voltar.</p></div>
    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Campanhas que você não faria sozinho</h3><p>Natal da rede, sorteios e datas especiais, com todas as empresas parceiras na mesma ação.</p></div>
   </div>
-  <div class="extras">E ainda: <span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span></div>
+  <div class="extras"><span class="lbl">E ainda:</span><div class="mq"><div class="track"><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span></div></div></div>
  </div>
 </section>
 
@@ -232,7 +264,7 @@ footer img{height:28px;margin-bottom:10px}
   <span class="tag">Lançamento em Águas Claras: 19 de dezembro</span>
   <h2>Seu concorrente pode entrar antes de você</h2>
   <p class="lead">Cada cidade tem um número limitado de vagas por segmento. Quem entra antes do lançamento garante a vaga e as condições de fundador.</p>
-  <div class="clock"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div></div>
+  <div class="clock"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div><div><span class="num" id="cd-s">0</span><small>segundos</small></div></div>
   <button class="btn btn-light js-open">Quero ver os planos</button>
  </div>
 </section>
@@ -252,7 +284,7 @@ footer img{height:28px;margin-bottom:10px}
  <div class="wrap">
   <h2>Garanta a vaga da sua empresa antes do lançamento</h2>
   <p>Informe CNPJ, segmento, e-mail e telefone e veja os planos na hora.</p>
-  <button class="btn btn-light js-open">Quero ver os planos</button>
+  <button class="btn btn-light js-open shine">Quero ver os planos</button>
   <a class="sec" href="https://wa.me/5561984505000" target="_blank" rel="noopener">Ainda tenho dúvidas</a>
  </div>
 </section>
@@ -277,12 +309,26 @@ footer img{height:28px;margin-bottom:10px}
 
 <script>
 (function(){
+
+ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function brl(v){return v.toFixed(2).replace('.',',');}
+ function count(el,a,b,ms,f){if(calm){el.textContent=f(b);return;}var t0=null;function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);el.textContent=f(a+(b-a)*k);if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
+ count(document.getElementById('n31'),0,31,1600,function(v){return Math.round(v);});
+ var acts={st1:function(){count(document.getElementById('amt1'),0,5,1200,brl);},st3:function(){setTimeout(function(){count(document.getElementById('bal3'),12.4,0,1100,brl);},1500);}};
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');if(acts[e.target.id])acts[e.target.id]();io.unobserve(e.target);});},{threshold:.2});
+ document.querySelectorAll('.hero>*,section h2,section .lead,.icons,.strip,.step,.net,.note,.gc,.extras,.found .tag,.clock,.found .btn,.faq details,.final p,.final .btn').forEach(function(el){
+  if(!el.classList.contains('step'))el.classList.add('rv');
+  var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(el.classList.contains('gc')||el.parentNode.classList.contains('hero')?sib*.12:0)+'s';
+  io.observe(el);});
+ document.querySelectorAll('.step').forEach(function(el){el.classList.add('rv');});
  var alvo=new Date('2026-12-19T00:00:00-03:00').getTime();
  function tick(){var m=Math.floor(Math.max(0,alvo-Date.now())/60000);
   document.getElementById('cd-d').textContent=Math.floor(m/1440);
   document.getElementById('cd-h').textContent=Math.floor(m%1440/60);
-  document.getElementById('cd-m').textContent=m%60;}
- tick();setInterval(tick,30000);
+  document.getElementById('cd-m').textContent=m%60;
+  var sec=Math.floor(Math.max(0,alvo-Date.now())/1000)%60,el=document.getElementById('cd-s');
+  if(el.textContent!=String(sec)){el.textContent=sec;el.classList.remove('flip');void el.offsetWidth;if(!calm)el.classList.add('flip');}}
+ tick();setInterval(tick,1000);
  var modal=document.getElementById('modal');
  document.querySelectorAll('.js-open').forEach(function(b){b.addEventListener('click',function(){modal.classList.add('on');document.getElementById('f1').focus();});});
  document.getElementById('close').onclick=function(){modal.classList.remove('on');};
