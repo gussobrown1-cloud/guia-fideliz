@@ -159,6 +159,18 @@ footer img{height:28px;margin-bottom:10px}
 @media(max-width:400px){.clock .num{font-size:32px}.clock div{min-width:66px;padding:14px 6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.step .sb .row,.step .sb .card,#st3 .card .row+.row{opacity:1!important;transform:none!important}.icons span::after{width:70%}}
 .p31{margin-top:28px;font-size:17px;color:var(--mut)}.p31 b{font-family:Urbanist;font-size:22px;color:var(--navy)}
+/* trava */
+.lock{margin-top:22px;background:#fff;border:1.5px solid var(--navy);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.lock svg{flex:none;width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:2;margin-top:2px}
+.lock b{display:block;font:800 19px Urbanist,sans-serif;color:var(--navy);margin-bottom:6px}
+.lock p{color:var(--mut);font-size:15px}
+/* na sua loja */
+.ops{display:grid;gap:16px;margin-top:36px;counter-reset:op}
+.op{background:var(--bg);border-radius:var(--r);padding:26px}
+.op .num{font-size:40px;font-weight:800;color:var(--sky);display:block;margin-bottom:6px}
+.op h3{font-size:20px;margin-bottom:8px}
+.op p{color:var(--mut)}
+@media(min-width:860px){.ops{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -207,7 +219,9 @@ footer img{height:28px;margin-bottom:10px}
      </div></div></div>
    </div>
    <div class="step">
-    <div><span class="num">2</span><h3>Esse saldo só pode ser usado dentro da rede.</h3></div>
+    <div><span class="num">2</span><h3>Esse saldo só pode ser usado dentro da rede.</h3>
+     <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Sua loja nunca paga a conta de outra.</b><p>O cliente pode usar o saldo em qualquer parceira, mas cada loja só entrega prêmio até o valor de cashback que ela mesma gerou. O controle é automático, no sistema.</p></div></div>
+    </div>
     <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
      <div class="sh">Parceiros em Águas Claras</div>
      <div class="sb">
@@ -223,7 +237,7 @@ footer img{height:28px;margin-bottom:10px}
     <div class="phone"><span class="illu">Tela ilustrativa</span><div class="screen">
      <div class="sh">Pet Shop Exemplo</div>
      <div class="sb">
-      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo disponível</i><div style="font:800 26px Urbanist">R$ <span id="bal3">12,40</span></div><div style="color:var(--mut2);font-size:12px">Válido por 3 meses, renovado a cada compra</div></div>
+      <div class="card"><i style="font-style:normal;color:var(--mut2);font-size:12px">Saldo disponível</i><div style="font:800 26px Urbanist">R$ <span id="bal3">12,40</span></div><div style="color:var(--mut2);font-size:12px">Vale 3 meses, renovado quando ele volta à loja onde ganhou</div></div>
       <div class="card"><div class="row" style="border:0;padding:0"><span>Banho e tosa</span><b>R$ 70,00</b></div><div class="row" style="border:0;padding:6px 0 0"><span>Saldo usado</span><b style="color:var(--ok)">– R$ 12,40</b></div></div>
       <span class="mb">Usar saldo</span>
      </div></div></div>
@@ -241,7 +255,7 @@ footer img{height:28px;margin-bottom:10px}
     </g>
    </svg>
   </div>
-  <p class="note"><b>✓</b>Sua equipe não digita nada: o cliente escaneia o cupom fiscal no app. E o saldo vale por 3 meses, renovados a cada compra.</p>
+  <p class="note"><b>✓</b>Sua equipe não digita nada: o cliente escaneia o cupom fiscal no app. E o saldo de cada loja vale 3 meses e se renova sempre que o cliente volta a comprar nela.</p>
  </div>
 </section>
 
@@ -252,14 +266,27 @@ footer img{height:28px;margin-bottom:10px}
   <div class="cards">
    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></div><h3>Clientes novos</h3><p>Membros da rede que ainda não conhecem sua empresa passam a ver suas ofertas no app.</p></div>
    <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div><h3>Clientes voltando mais vezes</h3><p>Com saldo para gastar, o cliente tem um motivo concreto para voltar.</p></div>
-   <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Campanhas que você não faria sozinho</h3><p>Natal da rede, sorteios e datas especiais, com todas as empresas parceiras na mesma ação.</p></div>
+   <div class="gc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Campanhas que você não faria sozinho</h3><p>Natal da rede, desafios e datas especiais, com todas as empresas parceiras na mesma ação.</p></div>
   </div>
   <div class="extras"><span class="lbl">E ainda:</span><div class="mq"><div class="track"><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span><span>Vouchers</span><span>Programa de indicação</span><span>Presente de aniversário para o seu cliente</span><span>Envio de campanhas pelo app</span></div></div></div>
   <p class="p31" id="p31">O clube já tem mais de <b><span id="n31">31</span> mil</b> pessoas cadastradas.</p>
  </div>
 </section>
 
-<!-- 5. FUNDADORES -->
+<!-- 5. NA SUA LOJA -->
+<section>
+ <div class="wrap">
+  <h2>Como funciona na sua loja</h2>
+  <div class="ops">
+   <div class="op"><span class="num">1</span><h3>Você entra e monta seus prêmios.</h3><p>Cashback de 5% e prêmios e vouchers cadastrados com o apoio da equipe do clube.</p></div>
+   <div class="op"><span class="num">2</span><h3>A compra entra sozinha.</h3><p>O cliente lê o QR do cupom fiscal no app ou a venda entra pela integração com o seu caixa. Ninguém digita nada.</p></div>
+   <div class="op"><span class="num">3</span><h3>O prêmio sai pelo app.</h3><p>O cliente resgata no celular e chega com o código. O balcão só confirma a entrega no terminal.</p></div>
+   <div class="op"><span class="num">4</span><h3>O clube avisa seus clientes por você.</h3><p>Aniversário, saldo perto de vencer e campanhas chegam por notificação no app.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6. FUNDADORES -->
 <section class="found">
  <div class="wrap">
   <span class="tag">Lançamento em Águas Claras: 19 de dezembro</span>
@@ -270,17 +297,20 @@ footer img{height:28px;margin-bottom:10px}
  </div>
 </section>
 
-<!-- 6. PERGUNTAS -->
+<!-- 7. PERGUNTAS -->
 <section class="faq">
  <div class="wrap">
   <h2>Perguntas rápidas</h2>
   <details><summary>O cashback vale só na minha empresa?</summary><p>Não. O saldo pode ser usado em todas as empresas parceiras da rede local. É assim que chega até você o cliente que comprou num parceiro.</p></details>
   <details><summary>Como recebo o material para a minha empresa?</summary><p>O QR Code e o material de balcão ficam na seção Materiais do app. Você baixa, imprime e coloca no balcão, e depois a equipe do clube confirma com você se está tudo certo.</p></details>
+  <details><summary>Quanto o cashback custa de verdade?</summary><p>Você oferece 5%, mas o prêmio custa em média metade do valor de venda. Na prática fica perto de 2,5%, parecido com a taxa da maquininha. E esse custo só aparece quando o cliente volta para gastar o saldo.</p></details>
+  <details><summary>Vou pagar prêmio para cliente de outra loja?</summary><p>Só até o limite do cashback que a sua loja gerou. Passou disso, o sistema bloqueia o resgate na sua loja.</p></details>
+  <details><summary>O cliente precisa baixar o app?</summary><p>Para resgatar prêmios, sim. O app é gratuito e é por ele que o cliente recebe o aviso do saldo vencendo, o que faz ele voltar.</p></details>
   <details><summary>Posso mudar de plano depois?</summary><p>Pode. É só pedir a troca na área da empresa, e o clube confirma.</p></details>
  </div>
 </section>
 
-<!-- 7. CHAMADA FINAL -->
+<!-- 8. CHAMADA FINAL -->
 <section class="final">
  <div class="wrap">
   <h2>Garanta a vaga da sua empresa antes do lançamento</h2>
@@ -316,9 +346,9 @@ footer img{height:28px;margin-bottom:10px}
  function count(el,a,b,ms,f){if(calm){el.textContent=f(b);return;}var t0=null;function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);el.textContent=f(a+(b-a)*k);if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
  var acts={p31:function(){count(document.getElementById('n31'),0,31,1400,function(v){return Math.round(v);});},st1:function(){count(document.getElementById('amt1'),0,5,1200,brl);},st3:function(){setTimeout(function(){count(document.getElementById('bal3'),12.4,0,1100,brl);},1500);}};
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');if(acts[e.target.id])acts[e.target.id]();io.unobserve(e.target);});},{threshold:.2});
- document.querySelectorAll('.hero>*,section h2,section .lead,.icons,.strip,.step,.net,.note,.gc,.extras,.p31,.found .tag,.clock,.found .btn,.faq details,.final p,.final .btn').forEach(function(el){
+ document.querySelectorAll('.hero>*,section h2,section .lead,.icons,.strip,.step,.net,.note,.gc,.op,.lock,.extras,.p31,.found .tag,.clock,.found .btn,.faq details,.final p,.final .btn').forEach(function(el){
   if(!el.classList.contains('step'))el.classList.add('rv');
-  var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(el.classList.contains('gc')||el.parentNode.classList.contains('hero')?sib*.12:0)+'s';
+  var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(el.classList.contains("gc")||el.classList.contains("op")||el.parentNode.classList.contains('hero')?sib*.12:0)+'s';
   io.observe(el);});
  document.querySelectorAll('.step').forEach(function(el){el.classList.add('rv');});
  var alvo=new Date('2026-12-19T00:00:00-03:00').getTime();
