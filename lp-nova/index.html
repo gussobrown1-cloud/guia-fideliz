@@ -77,7 +77,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .hero h1 .c{color:#fff;text-decoration:underline;text-decoration-color:rgba(201,208,245,.55);text-decoration-thickness:4px;text-underline-offset:8px}
 .hero p{font-size:19px;color:#DCE2FA;max-width:540px;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.chips span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 14px 9px 10px;font-weight:700;font-size:15px}.chips svg{width:20px;height:20px;flex:none;stroke:#7EE2B4;fill:none;stroke-width:2.4}
+.eyebrow{display:block;font-weight:700;font-size:15px;color:var(--sky);margin-bottom:14px}.hero .hnote{margin:14px 0 0;color:var(--sky);font-size:14px}.proto-f{margin-top:10px;font-size:12px;color:var(--mut2)}.chips{display:grid;gap:10px;margin:0 0 30px}.chips span{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff}.chips svg{width:20px;height:20px;flex:none;stroke:#7EE2B4;fill:none;stroke-width:2.4}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--sky);font-size:14px;font-weight:600}
 .trust span{display:inline-flex;gap:7px;align-items:center}
 .trust span::before{content:"✓";color:#7EE2B4;font-weight:800}
@@ -429,13 +429,12 @@ footer .btn{margin-top:4px}
 <section class="top" id="topo">
  <div class="wrap hero">
   <div>
-   <span class="proto">Protótipo · estrutura nova</span><br><br>
-   <span class="tag">Clube de incentivos de <span class="cityName">Águas Claras</span></span>
+      <span class="eyebrow">Clube de incentivos de <span class="cityName">Águas Claras</span></span>
    <h1>Sua empresa na rede de compras de <span class="c cityName">Águas Claras</span>.</h1>
    <p>O cliente compra em uma empresa e usa o saldo em todas.</p>
    <div class="chips"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Você define as regras</span><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Só entrega prêmio que gerou</span><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Zero trabalho no caixa</span></div>
-   <div class="ctas"><a class="btn btn-light shine" id="heroBtn" href="#vagas">Ver as vagas</a><a class="btn btn-ghost" href="#cadastro">Consultar minha vaga</a></div>
-   <div class="trust"><span>Cadastro só com o CNPJ</span></div>
+   <div class="ctas"><a class="btn btn-light shine" id="heroBtn" href="#vagas">Ver as vagas</a></div>
+   <p class="hnote">Cadastro só com o CNPJ.</p>
   </div>
   <div class="video" role="img" aria-label="Espaço do vídeo de apresentação do clube"><div><div class="play"></div>Vídeo em produção</div></div>
  </div>
@@ -720,7 +719,7 @@ footer .btn{margin-top:4px}
 <!-- 16. RODAPÉ -->
 <footer>
  <div class="wrap fgrid2">
-  <div><img src="img/logo-branca.png" alt="Clube Fideliz"><p class="sig">Clube Fideliz · Apaixonado por Clientes</p></div>
+  <div><img src="img/logo-branca.png" alt="Clube Fideliz"><p class="sig">Clube Fideliz · Apaixonado por Clientes</p><p class="proto-f">Protótipo · estrutura nova</p></div>
   <address>Strategis Assessoria em Tecnologia e Negócios Empresariais Ltda<br>CNPJ 08.781.089/0001-82<br>Setor de Diversões Norte — SDN, Conjunto A, Sala 6080, CEP 70.077-900, Asa Norte/DF<br>WhatsApp comercial: (61) 98450-5000<br><span class="links"><a href="#">Termo de Adesão</a> · <a href="#">Política de Privacidade</a></span></address>
   <a class="btn btn-light" href="#vagas">Ver as vagas de <span class="cityName">Águas Claras</span></a>
  </div>
