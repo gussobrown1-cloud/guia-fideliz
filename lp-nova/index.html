@@ -26,7 +26,7 @@ section{padding:76px 0}
 h2{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:16px}
 h2 .c,h1 .c{white-space:nowrap}
 p.lead{font-size:18px;color:var(--mut);max-width:640px}
-.tag{display:inline-block;font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--navy);margin-bottom:16px}
+.tag{display:block;font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px Nunito,sans-serif;padding:16px 28px;min-height:52px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;text-align:center}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8FA3F0;outline-offset:3px}
@@ -123,7 +123,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .pstep.in .sb>*{opacity:1;transform:none}
 .pstep.in .sb>:nth-child(2){transition-delay:.2s}.pstep.in .sb>:nth-child(3){transition-delay:.4s}.pstep.in .sb>:nth-child(4){transition-delay:.6s}.pstep.in .sb>:nth-child(5){transition-delay:.8s}
 .p31{margin-top:24px;font-size:17px;color:var(--mut)}.p31 b{font-family:Urbanist;font-size:22px;color:var(--navy)}
-.found .tag2{background:rgba(255,255,255,.14);color:#fff}
+
 .clock{display:flex;gap:8px;margin-top:26px}
 .clock div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 8px;min-width:74px;text-align:center;overflow:hidden}
 .clock .num{font-size:36px;font-weight:800;display:block}
@@ -259,25 +259,25 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .plan.top3 li{border-color:rgba(255,255,255,.12)}
 .plan.top3 li i{color:var(--sky)}
 .plan.top3 .meter i.f{background:#fff}.plan.top3 .meter i{background:rgba(255,255,255,.2)}
-.unl{margin-top:18px;display:inline-flex;gap:10px;align-items:center;background:#E6F6EF;color:#14724D;font-weight:800;padding:10px 16px;border-radius:999px;font-size:15px}
+.unl{margin-top:18px;color:#14724D;font-weight:800;font-size:16px}
 .same{display:grid;gap:14px;margin-top:22px}
 .box2{background:#fff;border-radius:var(--r);padding:24px}
 .box2 h3{font-size:20px;margin-bottom:8px}
 .box2 p{color:var(--mut)}
-.feats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.feats span{background:var(--soft);color:var(--navy);font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:14px 0 12px}
+.feats span{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px;color:var(--ink)}.feats span::before{content:"✓";color:var(--ok);font-weight:800}
 .box2.n4{background:transparent;border:2px dashed #B9C1E0}
 
 /* fundador */
 .found{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .found::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:2px dashed rgba(255,255,255,.12);right:-160px;top:-140px}
 .fgrid{display:grid;gap:40px;align-items:center;position:relative}
-.found .tag{background:#fff;color:var(--navy)}
+.found .tag{color:var(--sky)}
 .found h2{font-size:clamp(28px,4.6vw,42px)}
 .found p{color:#DCE2FA;font-size:17px;max-width:600px}
 .found p+p{margin-top:14px}
 .perks{display:grid;gap:10px;margin:24px 0}
-.perks span{display:flex;gap:12px;align-items:center;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 16px}
+.perks span{display:flex;gap:12px;align-items:center;font-weight:700;padding:2px 0}
 .perks svg{flex:none;width:22px;height:22px;stroke:#7EE2B4;fill:none;stroke-width:2.4}
 .seal{width:min(280px,70vw);margin:0 auto;display:block;animation:spin 40s linear infinite}
 .seal-wrap{position:relative;display:grid;place-items:center}
@@ -288,10 +288,10 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 
 /* crescer */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,78%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:30px;scrollbar-width:thin}
-.gx{scroll-snap-align:start;background:var(--bg);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.gx{scroll-snap-align:start;background:var(--bg);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
 .gx .ic{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center}
 .gx .ic svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gx h3{font-size:19px;margin-top:auto}
+.gx h3{font-size:19px;margin-top:6px}
 .gx p{color:var(--mut);font-size:15px}
 .gx .add{font-size:12px;font-weight:800;color:var(--navy);background:#fff;align-self:flex-start;padding:4px 10px;border-radius:999px}
 .rnav{display:flex;gap:8px}
@@ -336,7 +336,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .res{display:none;margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
 .res.on{display:block}
 .wa{display:flex;gap:12px;align-items:center;background:#E6F6EF;border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:700;color:#14724D}
-.wa svg{flex:none;width:26px;height:26px;fill:var(--ok)}
+.wa svg{flex:none;width:26px;height:26px;fill:var(--ok)}.wa small{display:block;font-weight:600;font-size:14px;opacity:.85}
 
 /* final */
 .final{background:var(--deep);color:#fff;text-align:center;position:relative;overflow:hidden}
@@ -375,7 +375,6 @@ footer .btn{margin-top:4px}
 @media(min-width:860px){
  section{padding:96px 0}
  .hero{grid-template-columns:1.1fr .9fr}
- .cost{grid-template-columns:1fr 1fr;gap:60px}
  .rgrid{grid-template-columns:1fr 1fr;gap:24px}
  .ring{order:0;grid-row:span 2}
  .rcards{grid-template-columns:1fr}
@@ -395,7 +394,7 @@ footer .btn{margin-top:4px}
  .fqgrid{grid-template-columns:.8fr 1.2fr;gap:60px}
  .fqgrid>div:first-child{position:sticky;top:100px;align-self:start}
  .ngrid{grid-template-columns:1.1fr 1fr}
- .fgrid2{grid-template-columns:1fr 1.4fr auto;align-items:start}
+ .fgrid2{grid-template-columns:1fr 1.6fr;align-items:start}
  footer{padding-bottom:44px}
  .sticky{display:none}
 }
@@ -405,6 +404,36 @@ footer .btn{margin-top:4px}
  .city{margin-left:8px}
  .hd .btn{display:inline-flex}
  .burger,.drawer.on{display:none}
+}
+
+/* ajustes de celular */
+.pdots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.pdots i{width:8px;height:8px;border-radius:50%;background:#B9C1E0;transition:all .25s}
+.pdots i.on{width:22px;border-radius:5px;background:var(--navy)}
+@media(min-width:860px){.pdots{display:none}}
+@media(max-width:859px){
+ .ring,.shield,.seal-wrap{display:none}
+ .rc{background:none;padding:4px 0}
+ .rcards{gap:18px;margin-top:8px}
+}
+@media(max-width:600px){
+ .vgrid{gap:10px}
+ .vc{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic h st" "ic m m" "ic s s";gap:2px 12px;padding:14px 16px}
+ .vc .ic{grid-area:ic;width:40px;height:40px;align-self:start}
+ .vc .ic svg{width:20px;height:20px}
+ .vc h3{grid-area:h;font-size:17px}
+ .vc .meta{grid-area:m;font-size:13px}
+ .vc .seats{grid-area:s;margin-top:6px}
+ .vc .seats i{height:8px}
+ .vc .st{grid-area:st;margin:0;font-size:12.5px;text-align:right;white-space:nowrap}
+ .k{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:18px}
+ .k .ic{grid-row:span 2;margin:0;width:40px;height:40px}
+ .k h3{font-size:18px;margin:0}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ .stats .sx:nth-child(3){grid-column:1/-1}
+ .sx{padding:18px}
+ .sx .big{font-size:48px}
+ .feats{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.seats i,.pstep .sb>*{opacity:1!important;transform:none!important}.icons i::after{width:72%}}
 </style>
@@ -450,7 +479,7 @@ footer .btn{margin-top:4px}
   </div>
   <div class="vgrid" id="vgrid"></div>
   <p class="fine">Quadro ilustrativo. A sua vaga real aparece na consulta pelo CNPJ.</p>
-  <a class="btn btn-navy" href="#cadastro">Ver se tem vaga para mim</a>
+  <a class="btn btn-navy" href="#cadastro">Consultar minha vaga</a>
  </div>
 </section>
 
@@ -467,17 +496,13 @@ footer .btn{margin-top:4px}
    </div>
    <p class="quote">Quem já comprou com você só precisa de um bom motivo para voltar.</p>
   </div>
-  <div class="scale" aria-hidden="true">
-   <div class="col new rv"><div class="chip">Anúncio<b>$</b></div><div class="chip">Panfleto<b>$</b></div><div class="chip">Promoção<b>$</b></div><div class="chip">Desconto de primeira compra<b>$</b></div><h3>Cliente novo</h3></div>
-   <div class="col back rv"><div class="chip">Um motivo para voltar<b>✓</b></div><h3>Quem já comprou</h3></div>
-  </div>
  </div>
 </section>
 
 <!-- 5. A REDE -->
 <section class="rede" id="rede">
  <div class="wrap">
-  <span class="tag" style="background:#fff">A rede</span>
+  <span class="tag">A rede</span>
   <h2>O cliente de uma empresa da rede vira cliente de todas.</h2>
   <p class="lead">Quem almoça no restaurante parceiro ganha saldo para usar no pet shop, no salão, na academia. E na sua empresa.</p>
   <div class="phones" id="phones">
@@ -514,6 +539,7 @@ footer .btn{margin-top:4px}
     <p><b>3</b>E usa o saldo no pet shop, que ganhou um cliente novo.</p>
    </div>
   </div>
+  <div class="pdots" id="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <div class="rgrid">
    <div class="ring rv" aria-hidden="true">
     <svg viewBox="0 -24 300 290">
@@ -564,7 +590,7 @@ footer .btn{margin-top:4px}
   <div class="kgrid">
    <div class="k first rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6z"/></svg></span><h3>Você não paga prêmio que não gerou</h3><p>O limite é o valor que as suas vendas geraram. Nenhuma empresa paga a conta de outra.</p></div>
    <div class="k rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Cashback do seu jeito</h3><p>Você decide quanto devolve e pode aumentar em datas como Páscoa e Dia das Mães.</p></div>
-   <div class="k rv"><span class="opt">Você decide ativar</span><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><h3>Saldo vencido vira cliente novo <small>(opcional)</small></h3><p>Se você ativar, o saldo que venceu na sua empresa vira prêmio para clientes de outras empresas da rede conhecerem você.</p></div>
+   <div class="k rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span><h3>Saldo vencido vira cliente novo <small>(opcional)</small></h3><p>Se você ativar, o saldo que venceu na sua empresa vira prêmio para clientes de outras empresas da rede conhecerem você.</p></div>
    <div class="k rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Zero trabalho no caixa</h3><p>O clube configura, publica e envia as campanhas.</p></div>
    <div class="k rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4M9 7h6"/></svg></span><h3>Só compra de verdade pontua</h3><p>O CPF da nota precisa ser do cliente. Compras repetidas, de funcionários ou de sócios ficam retidas para análise.</p></div>
    <div class="k rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg></span><h3>Aviso direto no celular</h3><p>O clube fala com os seus clientes pelo app, sem você gastar com disparo de WhatsApp.</p></div>
@@ -580,7 +606,7 @@ footer .btn{margin-top:4px}
   <div class="stats">
    <div class="sx rv"><span class="lbl">Mínimo</span><div class="big"><span data-n="2">2</span>%</div><p>de cashback sobre o valor pago.</p></div>
    <div class="sx hi rv"><span class="lbl">Recomendado</span><div class="big"><span data-n="5">5</span>%</div><p>para atrair clientes desde o começo.</p></div>
-   <div class="sx rv"><span class="lbl">Seus limites</span><div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:55%"></i><i style="height:75%"></i><i style="height:100%"></i></div><p>Você define o máximo por compra e o saldo máximo de cada cliente.</p></div>
+   <div class="sx rv"><span class="lbl">Seus limites</span><p>Você define o máximo por compra e o saldo máximo de cada cliente.</p></div>
   </div>
   <div class="rules">
    <div class="ru rv"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Crédito em até 24 horas</h3><p>Quando o cliente lê o cupom ou a venda entra pela integração. Lançamento manual leva mais tempo.</p></div></div>
@@ -609,7 +635,7 @@ footer .btn{margin-top:4px}
 <section class="found">
  <div class="wrap fgrid">
   <div>
-   <span class="tag">Condição de fundador</span> <span class="tag tag2">Lançamento em <span class="cityName">Águas Claras</span>: 19 de dezembro</span>
+   <span class="tag">Condição de fundador · lançamento em 19 de dezembro</span>
    <h2>Pague o Bronze e tenha o Platina por 12 meses.</h2>
    <p>Só para quem entra no lançamento de <span class="cityName">Águas Claras</span>.</p>
    <div class="perks" aria-hidden="true">
@@ -632,12 +658,12 @@ footer .btn{margin-top:4px}
  <div class="wrap">
   <div class="vhead"><div><h2>Extras para vender ainda mais</h2><p class="lead">São opcionais. Você contrata só se fizer sentido.</p></div><div class="rnav"><button id="rp" aria-label="Anterior">‹</button><button id="rn" aria-label="Próximo">›</button></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Extras opcionais">
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="add">Opcional</span><h3>Vitrine e banner</h3><p>Sua empresa em destaque para toda a rede.</p></div>
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6"/></svg></span><span class="add">Opcional</span><h3>Campanha sob medida</h3><p>Uma ação criada pela equipe do clube só para você.</p></div>
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="add">Opcional</span><h3>App com a sua marca</h3><p>Seu cliente usa um app com o seu nome e as suas cores.</p></div>
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4M15 7h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4M8 12h8"/></svg></span><span class="add">Opcional</span><h3>Integração com o caixa</h3><p>A venda entra sozinha, sem o cliente precisar ler o cupom.</p></div>
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></span><span class="add">Opcional</span><h3>Venda antecipada</h3><p>O cliente paga pelo app e retira no balcão.</p></div>
-   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="add">Opcional</span><h3>Relatórios sob medida</h3><p>Os números que você quer acompanhar, do seu jeito.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Vitrine e banner</h3><p>Sua empresa em destaque para toda a rede.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10zM16 9a4 4 0 0 1 0 6"/></svg></span><h3>Campanha sob medida</h3><p>Uma ação criada pela equipe do clube só para você.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>App com a sua marca</h3><p>Seu cliente usa um app com o seu nome e as suas cores.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4M15 7h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4M8 12h8"/></svg></span><h3>Integração com o caixa</h3><p>A venda entra sozinha, sem o cliente precisar ler o cupom.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></span><h3>Venda antecipada</h3><p>O cliente paga pelo app e retira no balcão.</p></div>
+   <div class="gx"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Relatórios sob medida</h3><p>Os números que você quer acompanhar, do seu jeito.</p></div>
   </div>
  </div>
 </section>
@@ -679,7 +705,7 @@ footer .btn{margin-top:4px}
 <!-- 14. PRÓXIMO PASSO -->
 <section class="next" id="cadastro">
  <div class="wrap">
-  <span class="tag" style="background:#fff">Próximo passo</span>
+  <span class="tag">Próximo passo</span>
   <h2>Veja se ainda tem vaga para a sua empresa</h2>
   <p class="lead">Digite o CNPJ e veja na hora o valor e a disponibilidade.</p>
   <div class="ngrid">
@@ -694,7 +720,7 @@ footer .btn{margin-top:4px}
    </form>
    <form class="nc alt" id="fw" novalidate>
     <h3>Prefere conversar antes?</h3>
-    <a class="wa" href="https://wa.me/5561984505000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.1z"/></svg>WhatsApp comercial: (61) 98450-5000</a>
+    <a class="wa" href="https://wa.me/5561984505000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.1z"/></svg><span>Falar no WhatsApp<small>(61) 98450-5000</small></span></a>
     <label for="n1">Nome</label><input id="n1" autocomplete="name">
     <label for="n2">WhatsApp</label><input id="n2" type="tel" inputmode="tel" autocomplete="tel">
     <label for="n3">Empresa</label><input id="n3" autocomplete="organization">
@@ -721,7 +747,6 @@ footer .btn{margin-top:4px}
  <div class="wrap fgrid2">
   <div><img src="img/logo-branca.png" alt="Clube Fideliz"><p class="sig">Clube Fideliz · Apaixonado por Clientes</p><p class="proto-f">Protótipo · estrutura nova</p></div>
   <address>Strategis Assessoria em Tecnologia e Negócios Empresariais Ltda<br>CNPJ 08.781.089/0001-82<br>Setor de Diversões Norte — SDN, Conjunto A, Sala 6080, CEP 70.077-900, Asa Norte/DF<br>WhatsApp comercial: (61) 98450-5000<br><span class="links"><a href="#">Termo de Adesão</a> · <a href="#">Política de Privacidade</a></span></address>
-  <a class="btn btn-light" href="#vagas">Ver as vagas de <span class="cityName">Águas Claras</span></a>
  </div>
 </footer>
 
@@ -777,6 +802,10 @@ tick();setInterval(tick,1000);
 const tl=document.getElementById('tl');
 const onScroll=()=>{const r=tl.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.7-r.top)/(r.height||1)));tl.style.setProperty('--p',innerWidth>=860?Math.min(1,p*1.6):p);document.getElementById('hd').classList.toggle('sc',scrollY>10);};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// pontos das telas do app
+const ph=document.getElementById('phones'),dots=[...document.querySelectorAll('#pdots i')];
+ph.addEventListener('scroll',()=>{const max=ph.scrollWidth-ph.clientWidth;const k=max>0?Math.round(ph.scrollLeft/max*2):0;dots.forEach((d,i)=>d.classList.toggle('on',i===k));},{passive:true});
 
 // trilho
 const rail=document.getElementById('rail');
