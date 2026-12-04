@@ -443,6 +443,23 @@ footer .btn{margin-top:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.chat{left:0;right:0;bottom:0;width:100%;border-radius:22px 22px 0 0;max-height:78vh;padding-bottom:env(safe-area-inset-bottom)}}
 
+
+/* faq por grupos */
+.fgroups{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -22px 6px;padding:2px 22px 6px}
+.fgroups::-webkit-scrollbar{display:none}
+.fgroups button{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid #C9D0F5;background:#fff;color:var(--navy);font:700 15px Nunito,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap}
+.fgroups button i{font-style:normal;font-size:12px;font-weight:800;background:var(--soft);color:var(--navy);border-radius:999px;padding:2px 8px}
+.fgroups button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fgroups button[aria-selected=true] i{background:var(--or);color:var(--deep)}
+.fgtitle{font:800 13px Nunito,sans-serif;color:var(--mut2);margin:22px 0 2px}
+.fgtitle:first-child{margin-top:0}
+@media(min-width:860px){
+ .fgroups{flex-direction:column;align-items:stretch;overflow:visible;margin:26px 0 0;padding:0;gap:6px}
+ .fgroups button{justify-content:space-between;border-radius:14px;border-color:transparent;background:transparent;padding:12px 16px;font-size:16px}
+ .fgroups button:hover{background:#fff}
+ .fgroups button[aria-selected=true]{background:var(--navy)}
+}
+
 /* ajustes de celular */
 .pdots{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .pdots i{width:8px;height:8px;border-radius:50%;background:#B9C1E0;transition:all .25s}
@@ -689,18 +706,8 @@ footer .btn{margin-top:4px}
 <!-- 13. FAQ -->
 <section class="faq" id="duvidas">
  <div class="wrap fqgrid">
-  <div><h2>Perguntas que todo dono faz</h2></div>
-  <div>
-   <details><summary>Vou pagar prêmio que não vendi?</summary><p>Não. Você só entrega prêmio até o valor que as suas vendas geraram.</p></details>
-   <details><summary>Quanto o cashback custa de verdade?</summary><p>Você oferece 5%, mas o prêmio custa em média metade do preço de venda. Na prática, fica perto de 2,5%, parecido com a taxa da maquininha. E esse custo só aparece quando o cliente volta para gastar.</p></details>
-   <details><summary>Minha equipe vai ter trabalho?</summary><p>Não precisa de sistema novo. O atendente confirma o prêmio pelo navegador, com a própria senha. Com integração, a venda entra sozinha.</p></details>
-   <details><summary>Como recebo o material para a minha empresa?</summary><p>O QR Code e o material de balcão ficam na seção Materiais do app. Você baixa, imprime e coloca no balcão, e a equipe do clube confirma com você se está tudo certo.</p></details>
-   <details><summary>E se alguém tentar fraudar?</summary><p>Toda compra é conferida. O CPF da nota precisa ser do cliente, e casos suspeitos ficam retidos para análise.</p></details>
-   <details><summary>E se o meu cliente não usar aplicativo?</summary><p>Para resgatar prêmios, ele precisa do app, porque é por ele que chega o aviso de saldo vencendo, e é esse aviso que faz o cliente voltar. Você pode pré-cadastrar seus clientes, e o suporte do clube ajuda na ativação.</p></details>
-   <details><summary>Fico preso a contrato?</summary><p>Não. A associação é mensal. O compromisso de 12 meses vale só para quem entra como fundador.</p></details>
-   <details><summary>Posso mudar de plano depois?</summary><p>Pode. É só pedir a troca na área da empresa.</p></details>
-   <details><summary>Vocês passam meus clientes para outras empresas?</summary><p>Nunca. Nenhuma empresa recebe dados de clientes de outra.</p></details>
-  </div>
+  <div><h2>Perguntas que todo dono faz</h2><div class="fgroups" id="fgroups" role="tablist" aria-label="Temas das perguntas"></div></div>
+  <div id="flist"></div>
  </div>
 </section>
 
@@ -773,6 +780,16 @@ const ic={
 // [nome, ícone, vagas disponíveis, situação, classe]
 const vagas=[["Restaurantes","food",2,"2 vagas disponíveis",""],["Pizzarias","pizza",1,"Última vaga","last"],["Pet shops","pet",1,"Última vaga","last"],["Clínicas odontológicas","tooth",0,"Encerrada","closed"],["Salões de beleza","cut",2,"2 vagas disponíveis",""],["Academias","gym",3,"3 vagas disponíveis",""]];
 document.getElementById('vgrid').innerHTML=vagas.map(v=>{let s='';if(v[2]===0)s='<i class="taken"></i>';for(let i=0;i<v[2];i++)s+='<i class="free" style="transition-delay:'+(i*.08)+'s"></i>';return '<div class="vc rv '+v[4]+'"><span class="ic"><svg viewBox="0 0 24 24">'+ic[v[1]]+'</svg></span><h3>'+v[0]+'</h3><div class="seats" aria-hidden="true">'+s+'</div><span class="st">'+v[3]+'</span></div>';}).join('');
+
+// perguntas por grupo — para incluir uma pergunta, acrescente [grupo, pergunta, resposta]
+const faq=[["Cashback e prêmios", "Vou pagar prêmio que não vendi?", "Não. Você só entrega prêmio até o valor que as suas vendas geraram."], ["Cashback e prêmios", "Quanto o cashback custa de verdade?", "Você oferece 5%, mas o prêmio custa em média metade do preço de venda. Na prática, fica perto de 2,5%, parecido com a taxa da maquininha. E esse custo só aparece quando o cliente volta para gastar."], ["Dia a dia da empresa", "Minha equipe vai ter trabalho?", "Não precisa de sistema novo. O atendente confirma o prêmio pelo navegador, com a própria senha. Com integração, a venda entra sozinha."], ["Dia a dia da empresa", "Como recebo o material para a minha empresa?", "O QR Code e o material de balcão ficam na seção Materiais do app. Você baixa, imprime e coloca no balcão, e a equipe do clube confirma com você se está tudo certo."], ["Dia a dia da empresa", "E se o meu cliente não usar aplicativo?", "Para resgatar prêmios, ele precisa do app, porque é por ele que chega o aviso de saldo vencendo, e é esse aviso que faz o cliente voltar. Você pode pré-cadastrar seus clientes, e o suporte do clube ajuda na ativação."], ["Segurança e dados", "E se alguém tentar fraudar?", "Toda compra é conferida. O CPF da nota precisa ser do cliente, e casos suspeitos ficam retidos para análise."], ["Segurança e dados", "Vocês passam meus clientes para outras empresas?", "Nunca. Nenhuma empresa recebe dados de clientes de outra."], ["Planos e contrato", "Fico preso a contrato?", "Não. A associação é mensal. O compromisso de 12 meses vale só para quem entra como fundador."], ["Planos e contrato", "Posso mudar de plano depois?", "Pode. É só pedir a troca na área da empresa."]];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fgs=['Todas',...new Set(faq.map(f=>f[0]))];
+const fgEl=document.getElementById('fgroups'),flEl=document.getElementById('flist');
+const drawFaq=g=>{const items=g==='Todas'?faq:faq.filter(f=>f[0]===g);let h='',last='';items.forEach(f=>{if(g==='Todas'&&f[0]!==last){h+='<p class="fgtitle">'+esc(f[0])+'</p>';last=f[0];}h+='<details><summary>'+esc(f[1])+'</summary><p>'+esc(f[2])+'</p></details>';});flEl.innerHTML=h;};
+fgEl.innerHTML=fgs.map((g,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-g="'+esc(g)+'">'+esc(g)+'<i>'+(g==='Todas'?faq.length:faq.filter(f=>f[0]===g).length)+'</i></button>').join('');
+fgEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{fgEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));drawFaq(b.dataset.g);}));
+drawFaq('Todas');
 
 // níveis (sem preço nesta página)
 const attrs=["Suas campanhas","Vitrine no app","Banner","Novidades no app","Campanhas da rede","Unidades"];
