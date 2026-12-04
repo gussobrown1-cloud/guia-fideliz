@@ -66,16 +66,17 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .drawer .btn{width:100%;margin-top:16px;border:0}
 
 /* hero */
-.top{position:relative;color:#fff;background:var(--deep);overflow:hidden;padding:32px 0 40px}
+.top{position:relative;color:#fff;background:var(--deep);overflow:hidden;padding:44px 0 44px}
 .top::before{content:"";position:absolute;inset:0;background:url(img/aguas-claras.jpg) center/cover;opacity:.26;animation:kb 26s ease-in-out infinite alternate}
 .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,31,87,.5),rgba(8,31,87,.94) 75%)}
 .top>*{position:relative;z-index:1}
 @keyframes kb{to{transform:scale(1.1)}}
 .hero{display:grid;gap:44px;align-items:center}
 .hero .tag{background:rgba(255,255,255,.14);color:#fff}
-.hero h1{font-size:clamp(38px,7.6vw,62px);font-weight:800;margin-bottom:18px}
-.hero h1 .c{color:#fff;text-decoration:underline;text-decoration-color:rgba(201,208,245,.55);text-decoration-thickness:4px;text-underline-offset:8px}
-.hero p{font-size:19px;color:#DCE2FA;max-width:540px;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,7.6vw,62px);font-weight:800;margin-bottom:16px;text-wrap:wrap}
+.hero h1 .c{color:#fff}
+.hero p{font-size:19px;line-height:1.5;color:#DCE2FA;max-width:540px;margin-bottom:28px;text-wrap:pretty}
+@media(max-width:600px){.hero p{font-size:17px}.hero .ctas .btn{width:100%}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .eyebrow{display:block;font-weight:700;font-size:15px;color:var(--sky);margin-bottom:14px}.hero .hnote{margin:14px 0 0;color:var(--sky);font-size:14px}.proto-f{margin-top:10px;font-size:12px;color:var(--mut2)}.chips{display:grid;gap:10px;margin:0 0 30px}.chips span{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff}.chips svg{width:20px;height:20px;flex:none;stroke:#7EE2B4;fill:none;stroke-width:2.4}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--sky);font-size:14px;font-weight:600}
