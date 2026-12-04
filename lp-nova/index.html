@@ -148,7 +148,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:30px}
 .vc{background:#fff;border-radius:var(--r);padding:20px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s}
 .vc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,32,79,.08)}
-.vc .ic{grid-row:span 2;width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.vc .ic{grid-row:span 1;width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
 .vc .ic svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .vc h3{font-size:19px}
 .vc .meta{font-size:14px;color:var(--mut2)}
@@ -429,12 +429,12 @@ footer .btn{margin-top:4px}
 }
 @media(max-width:600px){
  .vgrid{gap:10px}
- .vc{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic h st" "ic m m" "ic s s";gap:2px 12px;padding:14px 16px}
+ .vc{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic h st" "ic s s";gap:2px 12px;padding:14px 16px}
  .vc .ic{grid-area:ic;width:40px;height:40px;align-self:start}
  .vc .ic svg{width:20px;height:20px}
  .vc h3{grid-area:h;font-size:17px}
  .vc .meta{grid-area:m;font-size:13px}
- .vc .seats{grid-area:s;margin-top:6px}
+ .vc .seats{grid-area:s;margin-top:8px}
  .vc .seats i{height:8px}
  .vc .st{grid-area:st;margin:0;font-size:12.5px;text-align:right;white-space:nowrap}
  .k{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:18px}
@@ -617,7 +617,7 @@ footer .btn{margin-top:4px}
   <div class="vhead">
    <div><span class="tag">Lote de lançamento</span><h2>Vagas limitadas por tipo de negócio</h2>
    <p class="lead">Quando o lote fechar, o valor sobe para o preço normal.</p></div>
-   <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Livre</span><span><i style="background:#B9C1E0"></i>Ocupada</span><span><i style="background:var(--hot)"></i>Última</span></div>
+   <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Disponível</span><span><i style="background:var(--hot)"></i>Última vaga</span></div>
   </div>
   <div class="vgrid" id="vgrid"></div>
   <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
@@ -754,9 +754,9 @@ const ic={
  cut:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L20 3M16 16L4 3"/>',
  gym:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>'
 };
-// [nome, ícone, vagas na cidade, livres, situação, classe]
-const vagas=[["Restaurantes","food",5,2,"Disponível · 2 vagas",""],["Pizzarias","pizza",2,1,"Última vaga","last"],["Pet shops","pet",1,1,"Última vaga","last"],["Clínicas odontológicas","tooth",1,0,"Encerrada","closed"],["Salões de beleza","cut",2,2,"Disponível · 2 vagas",""],["Academias","gym",2,1,"Disponível · 1 vaga",""]];
-document.getElementById('vgrid').innerHTML=vagas.map(v=>{let s='';for(let i=0;i<v[2];i++)s+='<i class="'+(i<v[2]-v[3]?'taken':'free')+'" style="transition-delay:'+(i*.08)+'s"></i>';return '<div class="vc rv '+v[5]+'"><span class="ic"><svg viewBox="0 0 24 24">'+ic[v[1]]+'</svg></span><h3>'+v[0]+'</h3><span class="meta">'+v[2]+(v[2]>1?' vagas':' vaga')+' na cidade</span><div class="seats" aria-hidden="true">'+s+'</div><span class="st">'+v[4]+'</span></div>';}).join('');
+// [nome, ícone, vagas disponíveis, situação, classe]
+const vagas=[["Restaurantes","food",2,"2 vagas disponíveis",""],["Pizzarias","pizza",1,"Última vaga","last"],["Pet shops","pet",1,"Última vaga","last"],["Clínicas odontológicas","tooth",0,"Encerrada","closed"],["Salões de beleza","cut",2,"2 vagas disponíveis",""],["Academias","gym",3,"3 vagas disponíveis",""]];
+document.getElementById('vgrid').innerHTML=vagas.map(v=>{let s='';if(v[2]===0)s='<i class="taken"></i>';for(let i=0;i<v[2];i++)s+='<i class="free" style="transition-delay:'+(i*.08)+'s"></i>';return '<div class="vc rv '+v[4]+'"><span class="ic"><svg viewBox="0 0 24 24">'+ic[v[1]]+'</svg></span><h3>'+v[0]+'</h3><div class="seats" aria-hidden="true">'+s+'</div><span class="st">'+v[3]+'</span></div>';}).join('');
 
 // níveis (sem preço nesta página)
 const attrs=["Suas campanhas","Vitrine no app","Banner","Novidades no app","Campanhas da rede","Unidades"];
