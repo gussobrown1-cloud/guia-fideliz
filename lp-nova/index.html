@@ -19,7 +19,8 @@
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,.num{font-family:Urbanist,Nunito,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.num{font-family:Urbanist,Nunito,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:pretty}
+p,summary,.perks span,.st{text-wrap:pretty}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 section{padding:44px 0}
@@ -160,7 +161,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .vagas .btn{margin-top:24px}
 
 /* custo */
-.cost{display:grid;gap:40px;align-items:center}
+.cost{display:grid;gap:22px;align-items:center}
 .scale{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
 .col{border-radius:var(--r);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
 .col.new{background:var(--bg);min-height:330px}
@@ -342,12 +343,12 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .wa svg{flex:none;width:26px;height:26px;fill:var(--ok)}.wa small{display:block;font-weight:600;font-size:14px;opacity:.85}
 
 /* final */
-.final{background:var(--deep);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final{background:var(--deep);color:#fff;position:relative;overflow:hidden}
 .final::before{content:"";position:absolute;inset:0;background:url(img/aguas-claras.jpg) center/cover;opacity:.14}
 .final>*{position:relative}
-.final p{color:#DCE2FA;font-size:18px;margin:0 auto 30px;max-width:560px}
-.final .ctas{justify-content:center}
-.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:26px;color:var(--sky);font-size:14px;font-weight:700}
+.final p{color:#DCE2FA;font-size:18px;margin:0 0 28px;max-width:560px}
+.final .ctas{justify-content:flex-start}
+.notes{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 22px;margin-top:26px;color:var(--sky);font-size:14px;font-weight:700}
 .notes span::before{content:"✓ ";color:#7EE2B4}
 footer{background:#06173F;color:var(--sky);padding:44px 0 110px;font-size:14px}
 .fgrid2{display:grid;gap:26px}
@@ -377,14 +378,16 @@ footer .btn{margin-top:4px}
 }
 @media(min-width:860px){
  section{padding:72px 0}
+ .cost{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .cost .icons{margin-top:0}
  .hero{grid-template-columns:1.1fr .9fr}
- .rgrid{grid-template-columns:1fr 1fr;gap:24px}
- .ring{order:0;grid-row:span 2}
+ .rgrid{grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+ .ring{order:0;grid-row:span 2;display:flex;align-items:center;justify-content:center}
  .rcards{grid-template-columns:1fr}
  .tl{grid-template-columns:repeat(4,1fr);gap:18px}
  .tl::before,.tl::after{left:28px;right:28px;top:27px;bottom:auto;width:auto;height:3px}
  .tl::after{width:calc((100% - 56px) * var(--p));right:auto;height:3px}
- .ts{grid-template-columns:1fr;gap:18px}
+ .ts{grid-template-columns:1fr;grid-template-rows:56px 1fr;gap:18px}
  .rhead{grid-template-columns:1fr auto}
  .tabs{display:none}
  .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
@@ -396,7 +399,7 @@ footer .btn{margin-top:4px}
  .rnav{display:none}
  .fqgrid{grid-template-columns:.8fr 1.2fr;gap:60px}
  .fqgrid>div:first-child{position:sticky;top:100px;align-self:start}
- .ngrid{grid-template-columns:1.1fr 1fr}
+ .ngrid{grid-template-columns:1.1fr 1fr;align-items:stretch}
  .fgrid2{grid-template-columns:1fr 1.6fr;align-items:start}
  footer{padding-bottom:44px}
  .sticky{display:none}
@@ -438,6 +441,15 @@ footer .btn{margin-top:4px}
  .sx .big{font-size:48px}
  .feats{grid-template-columns:1fr 1fr}
 }
+@media(max-width:600px){
+ section .btn{width:100%}
+ .ctas{flex-direction:column}
+ .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .clock div{min-width:0}
+ .icons{justify-content:space-between;gap:8px}
+ .icons span{width:31%}
+ .notes{flex-direction:column;gap:6px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.seats i,.pstep .sb>*{opacity:1!important;transform:none!important}.icons i::after{width:72%}}
 </style>
 </head>
@@ -476,6 +488,8 @@ footer .btn{margin-top:4px}
   <div>
    <h2>Quanto custa trazer um cliente novo?</h2>
    <p class="lead">Anúncio, panfleto, promoção, desconto de primeira compra. Tudo isso para alguém que talvez nunca volte.</p>
+  </div>
+  <div>
    <div class="icons" aria-hidden="true">
     <span><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i>Post patrocinado</span>
     <span><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></i>Cartão de carimbo</span>
@@ -618,7 +632,7 @@ footer .btn{margin-top:4px}
 <section class="found">
  <div class="wrap fgrid">
   <div>
-   <span class="tag">Condição de fundador · lançamento em 19 de dezembro</span>
+   <span class="tag">Fundador · lançamento em 19 de dezembro</span>
    <h2>Pague o Bronze e tenha o Platina por 12 meses</h2>
    <p>Só para quem entra no lançamento de <span class="cityName">Águas Claras</span>.</p>
    <div class="perks" aria-hidden="true">
