@@ -15,7 +15,7 @@
    PICTURE: celular com o saldo da rede + anel animado das lojas
    COLOUR and TYPE: azul-marinho Fideliz, azul-céu, verde de saldo; Urbanist + Nunito
    LAYOUT: blocos alternando claro/escuro, cards empilhados no celular */
-:root{color-scheme:light;--navy:#0C3181;--ink:#14204F;--deep:#081F57;--mut:#4F5683;--mut2:#6A7099;--sky:#C9D0F5;--bg:#F4F6FC;--soft:#EAF0FF;--line:#E3E7F5;--ok:#1E9E6A;--hot:#D6455D;--r:20px}
+:root{color-scheme:light;--or:#F89A3C;--or2:#FFAE5C;--navy:#0C3181;--ink:#14204F;--deep:#081F57;--mut:#4F5683;--mut2:#6A7099;--sky:#C9D0F5;--bg:#F4F6FC;--soft:#EAF0FF;--line:#E3E7F5;--ok:#1E9E6A;--hot:#D6455D;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -28,11 +28,14 @@ h2{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:16px}
 h2 .c,h1 .c{white-space:nowrap}
 p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .tag{display:block;font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.tag::before,.eyebrow::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--or);vertical-align:middle;margin:-2px 8px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px Nunito,sans-serif;padding:16px 28px;min-height:52px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;text-align:center}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8FA3F0;outline-offset:3px}
 .btn-light{background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .btn-navy{background:var(--navy);color:#fff;box-shadow:0 8px 24px rgba(12,49,129,.25)}
+.btn-or{background:var(--or);color:var(--deep);box-shadow:0 8px 24px rgba(248,154,60,.35)}
+.btn-or:hover{background:var(--or2)}
 .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
 .btn-wa{background:var(--ok);color:#fff}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--navy);padding:10px 16px;border-radius:10px;z-index:99;font-weight:700}
@@ -129,7 +132,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 
 .clock{display:flex;gap:8px;margin-top:26px}
 .clock div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 8px;min-width:74px;text-align:center;overflow:hidden}
-.clock .num{font-size:36px;font-weight:800;display:block}
+.clock .num{font-size:36px;font-weight:800;display:block;color:var(--or)}
 .clock small{color:var(--sky);font-size:13px}
 .clock .num.flip{animation:fp .4s ease}
 @keyframes fp{from{transform:translateY(-60%);opacity:0}}
@@ -172,7 +175,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 .col.back .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
 .col.back .chip b{color:#7EE2B4}
 .cost p+p{margin-top:14px}
-.quote{margin-top:26px;border-left:4px solid var(--navy);padding:6px 0 6px 20px;font:700 clamp(19px,2.6vw,23px)/1.35 Urbanist,sans-serif;color:var(--ink)}
+.quote{margin-top:26px;border-left:4px solid var(--or);padding:6px 0 6px 20px;font:700 clamp(19px,2.6vw,23px)/1.35 Urbanist,sans-serif;color:var(--ink)}
 
 /* rede */
 .rede{background:var(--soft)}
@@ -191,7 +194,7 @@ p.lead{font-size:18px;color:var(--mut);max-width:640px}
 /* passos */
 .tl{position:relative;margin-top:44px;display:grid;gap:30px;--p:0}
 .tl::before,.tl::after{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:3px;border-radius:3px;background:var(--line)}
-.tl::after{background:var(--navy);bottom:auto;height:calc((100% - 56px) * var(--p))}
+.tl::after{background:var(--or);bottom:auto;height:calc((100% - 56px) * var(--p))}
 .ts{position:relative;display:grid;grid-template-columns:56px 1fr;gap:20px;z-index:1}
 .ts .num{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--mut2);transition:all .4s}
 .ts.in .num{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 8px var(--soft)}
@@ -363,7 +366,7 @@ footer .btn{margin-top:4px}
 .sticky.on{transform:none}
 .sticky .btn{width:100%}
 .shine{position:relative;overflow:hidden}
-.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(12,49,129,.18),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite 1.5s}
+.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite 1.5s}
 @keyframes sh{0%,70%{left:-60%}100%{left:130%}}
 
 /* revelar ao rolar */
@@ -462,10 +465,10 @@ footer .btn{margin-top:4px}
   <a class="brand" href="#topo"><img src="img/logo-branca.png" alt="Clube Fideliz"><span>Rede de parceiros ·<b class="cityName">Águas Claras</b></span></a>
   <nav class="nav" aria-label="Seções"><a href="#rede">A rede</a><a href="#como">Como funciona</a><a href="#vagas">Vagas</a><a href="#niveis">Planos</a><a href="#duvidas">Dúvidas</a></nav>
   <div class="city"><label for="citySel">Cidade</label><select id="citySel"><option>Águas Claras</option><option>Taguatinga</option><option>Asa Norte</option></select></div>
-  <a class="btn btn-light" href="#cadastro">Consultar minha vaga</a>
+  <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
  </div>
- <div class="drawer" id="drawer"><a href="#rede">A rede</a><a href="#como">Como funciona</a><a href="#vagas">Vagas</a><a href="#niveis">Planos</a><a href="#duvidas">Dúvidas</a><a class="btn btn-light" href="#cadastro">Consultar minha vaga</a></div>
+ <div class="drawer" id="drawer"><a href="#rede">A rede</a><a href="#como">Como funciona</a><a href="#vagas">Vagas</a><a href="#niveis">Planos</a><a href="#duvidas">Dúvidas</a><a class="btn btn-or" href="#cadastro">Consultar minha vaga</a></div>
 </header>
 
 <main id="conteudo">
@@ -476,7 +479,7 @@ footer .btn{margin-top:4px}
       <span class="eyebrow">Clube de incentivos de <span class="cityName">Águas Claras</span></span>
    <h1>Sua empresa na rede de compras de <span class="c cityName">Águas Claras</span></h1>
    <p>O Clube Fideliz reúne as empresas da cidade num clube de incentivos: o cliente compra em uma e usa o saldo em todas.</p>
-   <div class="ctas"><a class="btn btn-light shine" id="heroBtn" href="#vagas">Ver as vagas</a></div>
+   <div class="ctas"><a class="btn btn-or shine" id="heroBtn" href="#vagas">Ver as vagas</a></div>
   </div>
   <div class="video" role="img" aria-label="Espaço do vídeo de apresentação do clube"><div><div class="play"></div>Vídeo em produção</div></div>
  </div>
@@ -624,7 +627,7 @@ footer .btn{margin-top:4px}
    <div class="legend" aria-hidden="true"><span><i style="background:var(--ok)"></i>Livre</span><span><i style="background:#B9C1E0"></i>Ocupada</span><span><i style="background:var(--hot)"></i>Última</span></div>
   </div>
   <div class="vgrid" id="vgrid"></div>
-  <a class="btn btn-navy" href="#cadastro">Consultar minha vaga</a>
+  <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
  </div>
 </section>
 
@@ -709,7 +712,7 @@ footer .btn{margin-top:4px}
     <label for="cnpj">CNPJ da empresa</label>
     <input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
     <p class="hint">Só números.</p>
-    <button class="btn btn-light shine" type="submit">Consultar minha vaga</button>
+    <button class="btn btn-or shine" type="submit">Consultar minha vaga</button>
     <p class="res" id="res" role="status"></p>
     <p class="small">Você confere os dados antes de qualquer cadastro.</p>
    </form>
@@ -731,7 +734,7 @@ footer .btn{margin-top:4px}
  <div class="wrap">
   <h2>Garanta sua vaga antes do seu concorrente</h2>
   <p>Poucas vagas por tipo de negócio no lançamento de <span class="cityName">Águas Claras</span>.</p>
-  <div class="ctas"><a class="btn btn-light shine" href="#cadastro">Consultar minha vaga</a><a class="btn btn-wa" href="https://wa.me/5561984505000" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+  <div class="ctas"><a class="btn btn-or shine" href="#cadastro">Consultar minha vaga</a><a class="btn btn-wa" href="https://wa.me/5561984505000" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
   <div class="notes"><span>Sem taxa de implantação</span><span>Plano mensal</span><span>Clientes ilimitados</span></div>
  </div>
 </section>
@@ -745,7 +748,7 @@ footer .btn{margin-top:4px}
  </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn btn-navy" href="#cadastro">Consultar minha vaga</a></div>
+<div class="sticky" id="sticky"><a class="btn btn-or" href="#cadastro">Consultar minha vaga</a></div>
 
 <script>
 {
