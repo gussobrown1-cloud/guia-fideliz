@@ -418,6 +418,8 @@ footer .btn{margin-top:4px}
 }
 
 
+.hd .hdcta{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.hd.past .hdcta{opacity:1;visibility:visible;transform:none}
 /* atendimento (SAC) */
 .btn-out{background:#fff;color:var(--navy);border:1.5px solid var(--navy);width:100%}
 .nc.alt .btn-out{margin:0 0 6px}
@@ -492,7 +494,7 @@ footer .btn{margin-top:4px}
   <a class="brand" href="#topo"><img src="img/logo-branca.png" alt="Clube Fideliz"></a>
   <nav class="nav" aria-label="Seções"><a href="#rede">A rede</a><a href="#como">Como funciona</a><a href="#vagas">Vagas</a><a href="#niveis">Planos</a><a href="#duvidas">Dúvidas</a></nav>
   <div class="city"><label for="citySel">Cidade</label><select id="citySel"><option>Águas Claras</option><option>Taguatinga</option><option>Asa Norte</option></select></div>
-  <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
+  <a class="btn btn-or hdcta" href="#cadastro" tabindex="-1" aria-hidden="true">Consultar minha vaga</a>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
  </div>
  <div class="drawer" id="drawer"><a href="#rede">A rede</a><a href="#como">Como funciona</a><a href="#vagas">Vagas</a><a href="#niveis">Planos</a><a href="#duvidas">Dúvidas</a><a class="btn btn-or" href="#cadastro">Consultar minha vaga</a></div>
@@ -836,7 +838,8 @@ document.getElementById('fw').addEventListener('submit',e=>{e.preventDefault();c
 
 // barra fixa
 const st=document.getElementById('sticky');
-new IntersectionObserver(en=>st.classList.toggle('on',!en[0].isIntersecting)).observe(document.getElementById('heroBtn'));
+const hdc=document.querySelector('.hdcta');
+new IntersectionObserver(en=>{const past=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;st.classList.toggle('on',past);document.getElementById('hd').classList.toggle('past',past);hdc.tabIndex=past?0:-1;hdc.setAttribute('aria-hidden',past?'false':'true');}).observe(document.getElementById('heroBtn'));
 }
 </script>
 </body>
