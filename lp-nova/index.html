@@ -784,12 +784,12 @@ document.getElementById('vgrid').innerHTML=vagas.map(v=>{let s='';if(v[2]===0)s=
 // perguntas por grupo — para incluir uma pergunta, acrescente [grupo, pergunta, resposta]
 const faq=[["Cashback e prêmios", "Vou pagar prêmio que não vendi?", "Não. Você só entrega prêmio até o valor que as suas vendas geraram."], ["Cashback e prêmios", "Quanto o cashback custa de verdade?", "Você oferece 5%, mas o prêmio custa em média metade do preço de venda. Na prática, fica perto de 2,5%, parecido com a taxa da maquininha. E esse custo só aparece quando o cliente volta para gastar."], ["Dia a dia da empresa", "Minha equipe vai ter trabalho?", "Não precisa de sistema novo. O atendente confirma o prêmio pelo navegador, com a própria senha. Com integração, a venda entra sozinha."], ["Dia a dia da empresa", "Como recebo o material para a minha empresa?", "O QR Code e o material de balcão ficam na seção Materiais do app. Você baixa, imprime e coloca no balcão, e a equipe do clube confirma com você se está tudo certo."], ["Dia a dia da empresa", "E se o meu cliente não usar aplicativo?", "Para resgatar prêmios, ele precisa do app, porque é por ele que chega o aviso de saldo vencendo, e é esse aviso que faz o cliente voltar. Você pode pré-cadastrar seus clientes, e o suporte do clube ajuda na ativação."], ["Segurança e dados", "E se alguém tentar fraudar?", "Toda compra é conferida. O CPF da nota precisa ser do cliente, e casos suspeitos ficam retidos para análise."], ["Segurança e dados", "Vocês passam meus clientes para outras empresas?", "Nunca. Nenhuma empresa recebe dados de clientes de outra."], ["Planos e contrato", "Fico preso a contrato?", "Não. A associação é mensal. O compromisso de 12 meses vale só para quem entra como fundador."], ["Planos e contrato", "Posso mudar de plano depois?", "Pode. É só pedir a troca na área da empresa."]];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const fgs=['Todas',...new Set(faq.map(f=>f[0]))];
+const fgs=[...new Set(faq.map(f=>f[0]))];
 const fgEl=document.getElementById('fgroups'),flEl=document.getElementById('flist');
-const drawFaq=g=>{const items=g==='Todas'?faq:faq.filter(f=>f[0]===g);let h='',last='';items.forEach(f=>{if(g==='Todas'&&f[0]!==last){h+='<p class="fgtitle">'+esc(f[0])+'</p>';last=f[0];}h+='<details><summary>'+esc(f[1])+'</summary><p>'+esc(f[2])+'</p></details>';});flEl.innerHTML=h;};
-fgEl.innerHTML=fgs.map((g,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-g="'+esc(g)+'">'+esc(g)+'<i>'+(g==='Todas'?faq.length:faq.filter(f=>f[0]===g).length)+'</i></button>').join('');
+const drawFaq=g=>{const items=faq.filter(f=>f[0]===g);let h='';items.forEach(f=>{h+='<details><summary>'+esc(f[1])+'</summary><p>'+esc(f[2])+'</p></details>';});flEl.innerHTML=h;};
+fgEl.innerHTML=fgs.map((g,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'" data-g="'+esc(g)+'">'+esc(g)+'<i>'+faq.filter(f=>f[0]===g).length+'</i></button>').join('');
 fgEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{fgEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));drawFaq(b.dataset.g);}));
-drawFaq('Todas');
+drawFaq(fgs[0]);
 
 // níveis (sem preço nesta página)
 const attrs=["Suas campanhas","Vitrine no app","Banner","Novidades no app","Campanhas da rede","Unidades"];
