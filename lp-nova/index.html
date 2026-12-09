@@ -582,6 +582,26 @@ footer .btn{margin-top:4px}
  .box2.cust .btn{white-space:nowrap}
 }
 @media(max-width:859px){.paths .ring{margin:0 -8px}.paths{padding:12px}.ptabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.ptabs button{padding:10px 8px;font-size:14.5px}}
+
+/* ajustes da versão web 09/12 */
+.vclock{display:grid;gap:16px}
+.vctext p{font:800 clamp(19px,2.4vw,23px)/1.3 Urbanist,sans-serif;color:#fff}
+.vctext>span{display:block;margin-top:4px;font-size:15px;color:var(--sky)}
+.vclock .clock{margin-top:0}
+.vagas .vclock .btn{margin-top:0}
+@media(min-width:860px){
+ .vclock{grid-template-columns:1fr auto auto;align-items:center;gap:28px;padding:24px 28px}
+ .vclock .clock div{min-width:70px;padding:10px 6px}
+ .vclock .clock .num{font-size:30px}
+ .pbody .ptext{align-self:center}
+ .tl.t5{gap:14px}
+ .tl.t5 .bx{padding:18px}
+ .tl.t5 h3{font-size:18px}
+ .tl.t5 p{font-size:15px}
+ .defbtn{text-align:left}
+ .ngrid{align-items:start}
+ .nc.main{justify-content:flex-start}
+}
 </style>
 </head>
 <body>
@@ -771,11 +791,10 @@ footer .btn{margin-top:4px}
    <div class="vgrid" id="vgrid"></div>
   <p class="vmore">Tem outro tipo de negócio? <a href="#cadastro">Consulte pelo CNPJ.</a></p>
    <div class="vclock">
-    <p>A rede de <span class="cityName">Águas Claras</span> abre em 19 de dezembro</p>
+    <div class="vctext"><p>A rede de <span class="cityName">Águas Claras</span> abre em <span style="white-space:nowrap">19 de dezembro</span></p><span>Veja o seu lote e o valor da sua vaga.</span></div>
     <div class="clock" aria-label="Tempo até o lançamento"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div><div><span class="num" id="cd-s">0</span><small>segundos</small></div></div>
+    <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
    </div>
-   <a class="btn btn-or" href="#cadastro">Consultar minha vaga</a>
-   <p class="vsub">Veja o seu lote e o valor da sua vaga.</p>
  </div>
 </section>
 
