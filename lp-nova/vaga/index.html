@@ -86,6 +86,9 @@ input.big{font:700 20px Urbanist,sans-serif;letter-spacing:.02em}
 /* vaga */
 .vline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .chip{font-size:13px;font-weight:800;background:var(--soft);color:var(--navy);padding:5px 11px;border-radius:999px}
+.top-fund{margin:0 0 18px!important}.top-fund[hidden]{display:none}
+.fnote.off{background:var(--bg);border-color:var(--line);color:var(--mut)}
+.fnote{margin:14px 0 4px;background:#FFF3E6;border:1px solid #FFD9B0;color:#8A4B0F;border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px}
 .fund{background:var(--navy);color:#fff;border-radius:20px;padding:22px 20px;margin:18px 0 6px;position:relative;overflow:hidden}
 .fund::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(255,255,255,.12);right:-90px;top:-90px}
 .fund .tg{display:inline-block;background:var(--or);color:var(--deep);font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:999px;margin-bottom:10px}
@@ -169,6 +172,18 @@ input.big{font:700 20px Urbanist,sans-serif;letter-spacing:.02em}
 <main>
  <div class="wrap">
 
+  <div class="fund top-fund">
+    <span class="tg">Condição de fundador</span>
+    <h3>Pague o Bronze e tenha o Platina por 12 meses</h3>
+    <ul>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Selo de Fundador no app, para sempre</li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Prioridade permanente na vitrine</li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Preço travado enquanto você estiver no clube</li>
+    </ul>
+    <p>Vale para a primeira empresa de cada segmento que contratar até 19 de dezembro. Depois dos 12 meses, você segue no Bronze, com o selo de fundador e o mesmo preço, ou muda de plano.</p>
+    <div class="clock" aria-label="Tempo até 19 de dezembro"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div><div><span class="num" id="cd-s">0</span><small>segundos</small></div></div>
+   </div>
+
   <!-- 1. EMPRESA -->
   <section class="panel" id="p1" aria-labelledby="t1">
    <h2 id="t1">Confira o CNPJ da sua empresa</h2>
@@ -208,17 +223,7 @@ input.big{font:700 20px Urbanist,sans-serif;letter-spacing:.02em}
    <div class="vline" id="vchips"></div>
    <h2 id="t3">Sua vaga</h2>
    <p class="sub" id="vtxt"></p>
-   <div class="fund" id="fund" hidden>
-    <span class="tg">Vaga de fundador</span>
-    <h3>Pague o Bronze e tenha o Platina por 12 meses</h3>
-    <ul>
-     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Selo de Fundador no app, para sempre</li>
-     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Prioridade permanente na vitrine</li>
-     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Preço travado enquanto você estiver no clube</li>
-    </ul>
-    <p>Depois dos 12 meses, você segue no Bronze, com o selo de fundador e o mesmo preço, ou muda de plano. A condição vale para quem contratar até 19 de dezembro.</p>
-    <div class="clock" aria-label="Tempo até 19 de dezembro"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div><div><span class="num" id="cd-s">0</span><small>segundos</small></div></div>
-   </div>
+   <p class="fnote" id="fund" hidden>Esta é a vaga de fundador do segmento: você paga o Bronze e tem os benefícios do Platina por 12 meses.</p>
    <h3 style="font-size:21px;margin-top:22px">Escolha o seu plano</h3>
    <p class="hint" style="margin-bottom:4px"><span class="proto">Protótipo: valores de exemplo</span></p>
    <div class="plans" id="plans" role="radiogroup" aria-label="Planos"></div>
@@ -285,7 +290,7 @@ const plans=[
 const st={cnpj:'',cat:'Restaurantes',seg:null,plan:null};
 
 // etapas
-const go=n=>{for(let i=1;i<=5;i++)$('p'+i).hidden=i!==n;
+const go=n=>{for(let i=1;i<=5;i++)$('p'+i).hidden=i!==n;document.querySelector('.top-fund').hidden=n>=3;
  document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===Math.min(n,4));li.classList.toggle('done',s<n);});
  const h=$('p'+n).querySelector('h2');scrollTo({top:0,behavior:calm?'auto':'smooth'});if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),calm?0:300);}};
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
@@ -325,8 +330,8 @@ function drawVaga(){
  const s=st.seg,n=s[2]+1,f=isFund();
  $('vchips').innerHTML='<span class="chip">'+st.cat+'</span><span class="chip">Lote 1</span>';
  $('t3').textContent='Sua vaga em '+s[0];
- $('vtxt').textContent=f?'Você pode ser a primeira empresa deste segmento na rede e ficar com a vaga de fundador.':'Este segmento aceita '+s[1]+' empresas na rede. '+s[2]+(s[2]===1?' já entrou':' já entraram')+', e '+(s[1]-s[2]===1?'a última vaga pode ser sua.':'uma das vagas pode ser sua.');
- $('fund').hidden=!f;
+ $('vtxt').textContent=f?'Você pode ser a primeira empresa deste segmento na rede.':'Este segmento aceita '+s[1]+' empresas na rede. '+s[2]+(s[2]===1?' já entrou':' já entraram')+', e '+(s[1]-s[2]===1?'a última vaga pode ser sua.':'uma das vagas pode ser sua.');
+ $('fund').hidden=false;$('fund').classList.toggle('off',!f);$('fund').textContent=f?'Esta é a vaga de fundador do segmento: você paga o Bronze e tem os benefícios do Platina por 12 meses.':'A condição de fundador deste segmento ficou com a primeira empresa que entrou. Os planos abaixo valem com o preço normal.';
  st.plan=null;$('b3').disabled=true;
  $('plans').innerHTML=plans.map((p,i)=>'<label class="plan"><input type="radio" name="plano" value="'+i+'"><div class="ph"><h4>'+p.n+'</h4><div class="price">R$ '+p.m+'<small>/mês</small></div></div><p class="act">Ativação: R$ '+p.a+' (paga uma vez)</p>'+(f&&i===0?'<span class="badge">Fundador: benefícios do Platina por 12 meses</span>':'')+'<details><summary>Ver o que o '+p.n+' inclui</summary><ul>'+p.v.map((v,k)=>'<li><i>'+attrs[k]+'</i><b>'+v+'</b></li>').join('')+'</ul></details></label>').join('');
  $('plans').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{st.plan=plans[+r.value];$('b3').disabled=false;$('b3').textContent='Continuar com o '+st.plan.n;}));
