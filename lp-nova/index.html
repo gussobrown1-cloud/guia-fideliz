@@ -950,6 +950,7 @@ let chatFrom=null;
 const openChat=e=>{chatFrom=e.currentTarget;chat.hidden=false;requestAnimationFrame(()=>chat.classList.add('on'));document.getElementById('sticky').style.visibility='hidden';setTimeout(()=>chatI.focus(),150);};
 const closeChat=()=>{chat.classList.remove('on');setTimeout(()=>{chat.hidden=true;},calm?0:250);document.getElementById('sticky').style.visibility='';if(chatFrom)chatFrom.focus();};
 document.querySelectorAll('.js-chat').forEach(b=>b.addEventListener('click',openChat));
+if(new URLSearchParams(location.search).get('chat')){const cb=document.querySelector('.js-chat');setTimeout(()=>cb.click(),400);}
 document.getElementById('chatX').addEventListener('click',closeChat);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden)closeChat();});
 document.getElementById('chatF').addEventListener('submit',e=>{e.preventDefault();const t=chatI.value.trim();if(!t)return;const m=document.createElement('p');m.className='msg out';m.textContent=t;chatB.appendChild(m);chatI.value='';setTimeout(()=>{const r=document.createElement('p');r.className='msg in note';r.textContent='Protótipo: o atendimento pelo chat do clube ainda não está conectado.';chatB.appendChild(r);chatB.scrollTop=chatB.scrollHeight;},500);chatB.scrollTop=chatB.scrollHeight;});
@@ -964,7 +965,7 @@ ph.addEventListener('scroll',()=>{const max=ph.scrollWidth-ph.clientWidth;const 
 // CNPJ
 const cn=document.getElementById('cnpj'),res=document.getElementById('res');
 cn.addEventListener('input',()=>{let d=cn.value.replace(/\D/g,'').slice(0,14),o='';for(let i=0;i<d.length;i++){if(i===2||i===5)o+='.';if(i===8)o+='/';if(i===12)o+='-';o+=d[i];}cn.value=o;});
-document.getElementById('fc').addEventListener('submit',e=>{e.preventDefault();const ok=cn.value.replace(/\D/g,'').length===14;res.textContent=ok?'Protótipo: a consulta pelo CNPJ ainda não está conectada.':'Confira o CNPJ: são 14 números.';res.classList.add('on');});
+document.getElementById('fc').addEventListener('submit',e=>{e.preventDefault();const ok=cn.value.replace(/\D/g,'').length===14;if(ok){location.href='vaga/?cnpj='+cn.value.replace(/\D/g,'');return;}res.textContent='Confira o CNPJ: são 14 números.';res.classList.add('on');});
 document.getElementById('fw').addEventListener('submit',e=>{e.preventDefault();const b=e.target.querySelector('button');b.textContent='Protótipo: contato não enviado';});
 
 // barra fixa

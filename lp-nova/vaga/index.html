@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C3181">
+<title>Consulte a sua vaga · Clube Fideliz em Águas Claras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#F89A3C;--or2:#FFAE5C;--navy:#0C3181;--ink:#14204F;--deep:#081F57;--mut:#4F5683;--mut2:#6A7099;--sky:#C9D0F5;--bg:#F4F6FC;--soft:#EAF0FF;--line:#E3E7F5;--ok:#1E9E6A;--hot:#D6455D;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:Urbanist,Nunito,sans-serif;line-height:1.12;letter-spacing:-.02em;text-wrap:pretty}
+p{text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px Nunito,sans-serif;padding:15px 26px;min-height:52px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8FA3F0;outline-offset:3px}
+.btn-or{background:var(--or);color:var(--deep);box-shadow:0 8px 24px rgba(248,154,60,.35)}
+.btn-or:hover{background:var(--or2)}
+.btn-or[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--sky)}
+.link{border:0;background:none;font:800 15px Nunito,sans-serif;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0;min-height:44px}
+
+/* topo */
+.hd{position:sticky;top:0;z-index:40;background:var(--deep);color:#fff}
+.hd .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.hd img{height:28px;display:block}
+.hd .back{margin-left:auto;font-weight:700;font-size:15px;color:#DCE2FA;text-decoration:none;padding:8px 0}
+.top{background:var(--deep);color:#fff;padding:26px 0 30px}
+.eyebrow{display:block;font-weight:700;font-size:14px;color:var(--sky);margin-bottom:10px}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--or);vertical-align:middle;margin:-2px 8px 0 0}
+.top h1{font-size:clamp(30px,6vw,44px);font-weight:800}
+.top p{color:#DCE2FA;font-size:17px;margin-top:10px;max-width:560px}
+
+/* etapas */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px;list-style:none}
+.steps li{font-size:12.5px;font-weight:800;color:var(--sky);display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:"";height:5px;border-radius:5px;background:rgba(255,255,255,.18)}
+.steps li.on{color:#fff}.steps li.on::before{background:var(--or)}
+.steps li.done::before{background:#7EE2B4}
+
+main{padding:22px 0 60px}
+.panel{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px rgba(20,32,79,.06)}
+.panel[hidden]{display:none}
+.panel h2{font-size:clamp(24px,4.6vw,32px);font-weight:800;margin-bottom:8px}
+.panel>p.sub{color:var(--mut);font-size:16.5px;margin-bottom:18px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:16px Nunito,sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:52px}
+input.big{font:700 20px Urbanist,sans-serif;letter-spacing:.02em}
+.hint{font-size:13px;color:var(--mut2);margin-top:6px}
+.err{font-size:14px;color:var(--hot);font-weight:700;margin-top:8px;min-height:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.actions .btn{flex:1 1 220px}
+
+.found{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:16px;margin-top:18px}
+.found .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.found .ic svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.found b{display:block;font:800 17px Urbanist,sans-serif}
+.found span{color:var(--mut);font-size:15px}
+
+/* categorias e segmentos */
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:2px 20px 6px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1.5px solid var(--sky);background:#fff;color:var(--navy);font:800 14.5px Nunito,sans-serif;padding:10px 15px;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap}
+.cats button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.segs{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.seg b{font:800 17px Urbanist,sans-serif}
+.seg small{grid-column:1;font-size:13.5px;color:var(--mut2)}
+.seg .st{grid-row:1/span 2;grid-column:2;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.st.free{background:#E6F6EF;color:#14724D}
+.st.last{background:#FDECEF;color:var(--hot)}
+.st.closed{background:var(--bg);color:var(--mut2)}
+.seg[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 3px var(--soft)}
+.seg:disabled{cursor:not-allowed;opacity:.6}
+.seg:disabled b{text-decoration:line-through;text-decoration-color:var(--mut2)}
+.other{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.note{margin-top:12px;background:#E6F6EF;color:#14724D;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px}
+
+/* vaga */
+.vline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{font-size:13px;font-weight:800;background:var(--soft);color:var(--navy);padding:5px 11px;border-radius:999px}
+.fund{background:var(--navy);color:#fff;border-radius:20px;padding:22px 20px;margin:18px 0 6px;position:relative;overflow:hidden}
+.fund::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(255,255,255,.12);right:-90px;top:-90px}
+.fund .tg{display:inline-block;background:var(--or);color:var(--deep);font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.fund h3{font-size:clamp(22px,4.4vw,28px);font-weight:800;position:relative}
+.fund ul{list-style:none;display:grid;gap:8px;margin:14px 0;position:relative}
+.fund li{display:flex;gap:10px;align-items:center;font-weight:700;color:#DCE2FA}
+.fund li svg{flex:none;width:20px;height:20px;stroke:#7EE2B4;fill:none;stroke-width:2.4}
+.fund p{color:#DCE2FA;font-size:15px;position:relative}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;position:relative}
+.clock div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 4px;text-align:center}
+.clock .num{display:block;font-size:28px;font-weight:800;color:var(--or)}
+.clock small{color:var(--sky);font-size:12px}
+.proto{display:inline-block;font-size:12px;font-weight:800;color:#8A4B0F;background:#FFF3E6;border:1px solid #FFD9B0;padding:3px 10px;border-radius:999px}
+.plans{display:grid;gap:12px;margin-top:12px}
+.plan{position:relative;display:block;border:1.5px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;background:#fff}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 3px var(--soft)}
+.plan:has(input:focus-visible){outline:3px solid #8FA3F0;outline-offset:3px}
+.plan .ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.plan h4{font:800 22px Urbanist,sans-serif}
+.plan .price{text-align:right;font:800 22px Urbanist,sans-serif;color:var(--navy);white-space:nowrap}
+.plan .price small{font:700 13px Nunito,sans-serif;color:var(--mut2)}
+.plan .act{font-size:14px;color:var(--mut);margin-top:2px}
+.plan .badge{display:inline-block;margin-top:10px;background:var(--or);color:var(--deep);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.plan ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.plan li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.plan li i{font-style:normal;color:var(--mut2);font-weight:700}
+.plan li b{font-weight:700}
+.plan details{margin-top:10px}.plan summary{font-weight:800;font-size:14.5px;color:var(--navy);cursor:pointer;list-style:none;min-height:32px;display:flex;align-items:center}.plan summary::-webkit-details-marker{display:none}.plan summary::after{content:' +';margin-left:4px}.plan details[open] summary::after{content:' –'}
+.plan .pick{position:absolute;top:18px;right:18px;width:22px;height:22px;border-radius:50%;border:2px solid var(--sky);display:none}
+.inc{margin-top:14px;font-size:14.5px;color:var(--mut)}
+
+/* confirmar */
+.sum{display:grid;gap:0;border:1.5px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:6px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border:0}
+.sum span{color:var(--mut2);font-weight:700;flex:none}
+.sum b{text-align:right}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14.5px;margin-top:16px;cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--navy)}
+.ok{text-align:center;padding:30px 20px}
+.ok .big{width:72px;height:72px;border-radius:50%;background:#E6F6EF;display:grid;place-items:center;margin:0 auto 16px}
+.ok .big svg{width:36px;height:36px;stroke:var(--ok);fill:none;stroke-width:2.6}
+.ok p{color:var(--mut);max-width:460px;margin:8px auto 0}
+.help{margin-top:18px;text-align:center;font-size:15px;color:var(--mut)}
+
+@media(min-width:700px){
+ .plan details{display:block}
+ .panel{padding:32px}
+ .segs{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:repeat(3,1fr)}
+ .plan li{grid-template-columns:1fr}
+ .cats{flex-wrap:wrap;overflow:visible;margin:0 0 14px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+ <div class="wrap">
+  <a href="../"><img src="../img/logo-branca.png" alt="Clube Fideliz"></a>
+  <a class="back" href="../#cadastro">Voltar</a>
+ </div>
+</header>
+
+<div class="top">
+ <div class="wrap">
+  <span class="eyebrow">Clube Fideliz · Águas Claras</span>
+  <h1>Consulte a vaga da sua empresa</h1>
+  <p>Em quatro passos, você vê se o seu segmento ainda tem vaga, escolhe o plano e deixa o contato para a contratação.</p>
+  <ol class="steps" aria-label="Etapas">
+   <li class="on" data-s="1">Empresa</li>
+   <li data-s="2">Segmento</li>
+   <li data-s="3">Vaga e plano</li>
+   <li data-s="4">Confirmação</li>
+  </ol>
+ </div>
+</div>
+
+<main>
+ <div class="wrap">
+
+  <!-- 1. EMPRESA -->
+  <section class="panel" id="p1" aria-labelledby="t1">
+   <h2 id="t1">Confira o CNPJ da sua empresa</h2>
+   <p class="sub">Com o CNPJ, a gente encontra a sua empresa e o tipo de negócio dela.</p>
+   <form id="f1" novalidate>
+    <label for="cnpj">CNPJ da empresa</label>
+    <input class="big" type="text" id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
+    <p class="err" id="e1" role="alert"></p>
+    <div id="found" hidden></div>
+    <div class="actions">
+     <button class="btn btn-or" type="submit" id="b1">Consultar</button>
+    </div>
+   </form>
+  </section>
+
+  <!-- 2. SEGMENTO -->
+  <section class="panel" id="p2" aria-labelledby="t2" hidden>
+   <h2 id="t2">Escolha o seu segmento</h2>
+   <p class="sub">Cada segmento tem poucas vagas, então o cliente da rede encontra poucas opções do seu ramo. A categoria da sua empresa já vem marcada, e você pode trocar.</p>
+   <div class="cats" id="cats" role="group" aria-label="Categoria"></div>
+   <div class="segs" id="segs"></div>
+   <div class="other" id="other">
+    <label for="oth">Seu segmento é outro? Conte qual é</label>
+    <input type="text" id="oth" placeholder="Ex.: ótica, padaria, papelaria">
+    <p class="err" id="eOth" role="alert"></p>
+    <div class="actions"><button class="btn btn-line" type="button" id="bOth">Enviar meu segmento</button></div>
+    <p class="note" id="nOth" hidden>Recebemos. Para saber se o seu segmento tem vaga, fale com a nossa equipe pelo chat no link abaixo.</p>
+   </div>
+   <div class="actions">
+    <button class="link" type="button" data-go="1">Voltar</button>
+    <button class="btn btn-or" type="button" id="b2" disabled>Ver a minha vaga</button>
+   </div>
+  </section>
+
+  <!-- 3. VAGA E PLANO -->
+  <section class="panel" id="p3" aria-labelledby="t3" hidden>
+   <div class="vline" id="vchips"></div>
+   <h2 id="t3">Sua vaga</h2>
+   <p class="sub" id="vtxt"></p>
+   <div class="fund" id="fund" hidden>
+    <span class="tg">Vaga de fundador</span>
+    <h3>Pague o Bronze e tenha o Platina por 12 meses</h3>
+    <ul>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Selo de Fundador no app, para sempre</li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Prioridade permanente na vitrine</li>
+     <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Preço travado enquanto você estiver no clube</li>
+    </ul>
+    <p>Depois dos 12 meses, você segue no Bronze, com o selo de fundador e o mesmo preço, ou muda de plano. A condição vale para quem contratar até 19 de dezembro.</p>
+    <div class="clock" aria-label="Tempo até 19 de dezembro"><div><span class="num" id="cd-d">0</span><small>dias</small></div><div><span class="num" id="cd-h">0</span><small>horas</small></div><div><span class="num" id="cd-m">0</span><small>minutos</small></div><div><span class="num" id="cd-s">0</span><small>segundos</small></div></div>
+   </div>
+   <h3 style="font-size:21px;margin-top:22px">Escolha o seu plano</h3>
+   <p class="hint" style="margin-bottom:4px"><span class="proto">Protótipo: valores de exemplo</span></p>
+   <div class="plans" id="plans" role="radiogroup" aria-label="Planos"></div>
+   <p class="inc">Em todos os planos, seus clientes usam o app de graça, e o saldo que eles ganham nas outras empresas da rede pode ser trocado na sua. Você acompanha tudo no painel, sem limite de clientes.</p>
+   <div class="actions">
+    <button class="link" type="button" data-go="2">Voltar</button>
+    <button class="btn btn-or" type="button" id="b3" disabled>Continuar</button>
+   </div>
+  </section>
+
+  <!-- 4. CONFIRMAÇÃO -->
+  <section class="panel" id="p4" aria-labelledby="t4" hidden>
+   <h2 id="t4">Deixe o seu contato e garanta a vaga</h2>
+   <p class="sub">Confira o resumo. Depois você segue para o pagamento, e a vaga fica com a sua empresa quando a contratação for concluída.</p>
+   <div class="sum" id="sum"></div>
+   <form id="f4" novalidate>
+    <label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name">
+    <label for="zap">WhatsApp</label><input type="tel" id="zap" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000">
+    <label for="mail">E-mail (opcional)</label><input type="email" id="mail" autocomplete="email">
+    <div id="codBox"><label for="cod">Código de fundador (opcional)</label><input type="text" id="cod" autocomplete="off" placeholder="Se a equipe passou um para você"></div>
+    <label class="chk"><input type="checkbox" id="lgpd"> Li e concordo com o Termo de Adesão e a Política de Privacidade.</label>
+    <p class="hint">Usamos o seu contato só para falar sobre a contratação.</p>
+    <p class="err" id="e4" role="alert"></p>
+    <div class="actions">
+     <button class="link" type="button" data-go="3">Voltar</button>
+     <button class="btn btn-or" type="submit">Quero esta vaga</button>
+    </div>
+    <p class="hint" style="text-align:center">Na próxima tela você vê as formas de pagamento antes de qualquer cobrança.</p>
+   </form>
+  </section>
+
+  <section class="panel ok" id="p5" hidden aria-labelledby="t5">
+   <div class="big"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+   <h2 id="t5">Falta só o pagamento</h2>
+   <p id="okTxt"></p>
+   <p><span class="proto">Protótipo: na versão final, o pagamento abre aqui</span></p>
+  </section>
+
+  <p class="help">Ficou com dúvida? <a href="../?chat=1#cadastro">Fale com a nossa equipe pelo chat</a></p>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// segmentos de exemplo: [nome, vagas no segmento, vagas ocupadas]
+const cats={
+ "Restaurantes":[["Comida brasileira",2,1],["Comida mineira",2,0],["Self-service",2,1],["Comida japonesa",2,2],["Comida italiana",2,0],["Comida árabe",1,0],["Hamburgueria",2,1],["Churrascaria",1,0],["Comida saudável",2,0],["Comida chinesa",1,1]],
+ "Pizzarias":[["Pizzaria tradicional",2,1],["Pizza napolitana",1,0],["Pizzaria delivery",2,2]],
+ "Pet shops":[["Banho e tosa",2,1],["Clínica veterinária",1,0],["Rações e acessórios",2,0]],
+ "Salões de beleza":[["Cabeleireiro",2,1],["Barbearia",2,0],["Manicure e pedicure",2,0],["Estética facial",1,0],["Sobrancelhas e cílios",1,1]],
+ "Academias":[["Musculação",2,1],["Pilates",2,0],["Crossfit",1,0],["Lutas",1,0],["Dança",1,0]],
+ "Clínicas odontológicas":[["Clínica geral",2,2],["Ortodontia",1,1],["Estética dental",1,1]]
+};
+// planos (tabela de 25/11 como exemplo)
+const attrs=["Suas campanhas","Vitrine no app","Banner","Novidades no app","Campanhas da rede","Unidades"];
+const plans=[
+ {n:"Bronze",m:"99,90",a:"99,90",v:["Envio padrão","Rodízio padrão","Não incluído","1 por mês","Participa","1"]},
+ {n:"Prata",m:"299,90",a:"199,90",v:["Prioridade alta","Prioridade no rodízio","1 espaço","2 a 4 por mês","Participa em destaque","Até 2"]},
+ {n:"Platina",m:"499,90",a:"199,90",v:["Prioridade máxima, com envio exclusivo","Posição fixa de destaque","Espaço premium","Prioridade","Ajuda a criar, com a sua marca","Várias"]}
+];
+const st={cnpj:'',cat:'Restaurantes',seg:null,plan:null};
+
+// etapas
+const go=n=>{for(let i=1;i<=5;i++)$('p'+i).hidden=i!==n;
+ document.querySelectorAll('.steps li').forEach(li=>{const s=+li.dataset.s;li.classList.toggle('on',s===Math.min(n,4));li.classList.toggle('done',s<n);});
+ const h=$('p'+n).querySelector('h2');scrollTo({top:0,behavior:calm?'auto':'smooth'});if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),calm?0:300);}};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+// 1. CNPJ
+const cn=$('cnpj');
+const mask=v=>{const d=v.replace(/\D/g,'').slice(0,14);let o='';for(let i=0;i<d.length;i++){if(i===2||i===5)o+='.';if(i===8)o+='/';if(i===12)o+='-';o+=d[i];}return o;};
+cn.addEventListener('input',()=>{cn.value=mask(cn.value);$('e1').textContent='';});
+const q=new URLSearchParams(location.search).get('cnpj');if(q)cn.value=mask(q);
+let found=false;
+$('f1').addEventListener('submit',e=>{e.preventDefault();
+ if(found){go(2);return;}
+ const d=cn.value.replace(/\D/g,'');
+ if(d.length!==14){$('e1').textContent='Confira o CNPJ: são 14 números.';return;}
+ st.cnpj=cn.value;
+ const keys=Object.keys(cats).filter(k=>k!=='Clínicas odontológicas');st.cat=keys[+d[13]%keys.length];
+ $('found').hidden=false;
+ $('found').innerHTML='<div class="found"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><div><b>Empresa Exemplo Ltda</b><span>Águas Claras · categoria '+st.cat+'</span><br><span class="proto" style="margin-top:6px">Protótipo: consulta simulada</span></div></div><p class="hint">Se a categoria estiver diferente, você troca no próximo passo.</p>';
+ found=true;$('b1').textContent='Confirmar e escolher o segmento';drawCats();});
+
+// 2. segmento
+const status=s=>{const left=s[1]-s[2];return left===0?['closed','Sem vaga']:left===1?['last','Última vaga']:['free',left+' vagas'];};
+function drawCats(){
+ $('cats').innerHTML=Object.keys(cats).map(k=>'<button type="button" aria-pressed="'+(k===st.cat)+'">'+k+'</button>').join('');
+ $('cats').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.cat=b.textContent;st.seg=null;$('b2').disabled=true;drawCats();}));
+ const list=cats[st.cat];
+ $('segs').innerHTML=list.map((s,i)=>{const [c,t]=status(s);const fund=s[2]===0&&s[1]-s[2]>0;
+  return '<button type="button" class="seg" data-i="'+i+'" aria-pressed="false"'+(c==='closed'?' disabled':'')+'><b>'+s[0]+'</b><small>'+(c==='closed'?'Fale com o atendimento para saber da próxima abertura':fund?'Primeira vaga: condição de fundador':s[2]+(s[2]===1?' empresa do segmento já entrou':' empresas do segmento já entraram'))+'</small><span class="st '+c+'">'+t+'</span></button>';}).join('');
+ $('segs').querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{$('segs').querySelectorAll('.seg').forEach(x=>x.setAttribute('aria-pressed',x===b));st.seg=list[+b.dataset.i];$('b2').disabled=false;}));
+}
+$('bOth').addEventListener('click',()=>{if(!$('oth').value.trim()){$('eOth').textContent='Escreva qual é o seu segmento.';return;}$('eOth').textContent='';$('nOth').hidden=false;});
+$('b2').addEventListener('click',()=>{drawVaga();go(3);});
+
+// 3. vaga e plano
+const isFund=()=>st.seg&&st.seg[2]===0;
+function drawVaga(){
+ const s=st.seg,n=s[2]+1,f=isFund();
+ $('vchips').innerHTML='<span class="chip">'+st.cat+'</span><span class="chip">Lote 1</span>';
+ $('t3').textContent='Sua vaga em '+s[0];
+ $('vtxt').textContent=f?'Você pode ser a primeira empresa deste segmento na rede e ficar com a vaga de fundador.':'Este segmento aceita '+s[1]+' empresas na rede. '+s[2]+(s[2]===1?' já entrou':' já entraram')+', e '+(s[1]-s[2]===1?'a última vaga pode ser sua.':'uma das vagas pode ser sua.');
+ $('fund').hidden=!f;
+ st.plan=null;$('b3').disabled=true;
+ $('plans').innerHTML=plans.map((p,i)=>'<label class="plan"><input type="radio" name="plano" value="'+i+'"><div class="ph"><h4>'+p.n+'</h4><div class="price">R$ '+p.m+'<small>/mês</small></div></div><p class="act">Ativação: R$ '+p.a+' (paga uma vez)</p>'+(f&&i===0?'<span class="badge">Fundador: benefícios do Platina por 12 meses</span>':'')+'<details><summary>Ver o que o '+p.n+' inclui</summary><ul>'+p.v.map((v,k)=>'<li><i>'+attrs[k]+'</i><b>'+v+'</b></li>').join('')+'</ul></details></label>').join('');
+ $('plans').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{st.plan=plans[+r.value];$('b3').disabled=false;$('b3').textContent='Continuar com o '+st.plan.n;}));
+}
+$('b3').addEventListener('click',()=>{drawSum();go(4);});
+
+// 4. confirmação
+function drawSum(){
+ const s=st.seg,p=st.plan,f=isFund();
+ const left=s[1]-s[2];
+ const rows=[["Empresa","Empresa Exemplo Ltda"],["CNPJ",st.cnpj],["Segmento",s[0]],["Vaga",(f?'Vaga de fundador':left===1?'Última vaga do segmento':'Vaga disponível')+' · lote 1'],["Plano",p.n+(f&&p.n==='Bronze'?' com benefícios do Platina por 12 meses':'')],["Mensalidade",'R$ '+p.m],["Ativação",'R$ '+p.a+' (paga uma vez)']];
+ if(f&&p.n!=='Bronze')rows.push(["Fundador","Selo no app e preço travado"]);
+ $('codBox').hidden=!f;
+ $('sum').innerHTML=rows.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+}
+$('f4').addEventListener('submit',e=>{e.preventDefault();
+ const nome=$('nome').value.trim(),zap=$('zap').value.replace(/\D/g,'');
+ if(!nome){$('e4').textContent='Escreva o seu nome.';$('nome').focus();return;}
+ if(zap.length<10){$('e4').textContent='Confira o WhatsApp com DDD.';$('zap').focus();return;}
+ if(!$('lgpd').checked){$('e4').textContent='Para continuar, marque que concorda com o Termo e a Política.';return;}
+ $('e4').textContent='';
+ $('okTxt').textContent=nome.split(' ')[0]+', recebemos os seus dados. Conclua o pagamento do plano '+st.plan.n+' para garantir a vaga em '+st.seg[0]+'.'+(isFund()?' A condição de fundador vale até 19 de dezembro.':'');
+ go(5);});
+
+// contagem até 19/12
+const alvo=new Date('2026-12-19T23:59:59-03:00').getTime();
+const tick=()=>{const ms=Math.max(0,alvo-Date.now()),m=Math.floor(ms/60000);$('cd-d').textContent=Math.floor(m/1440);$('cd-h').textContent=Math.floor(m%1440/60);$('cd-m').textContent=m%60;$('cd-s').textContent=Math.floor(ms/1000)%60;};
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
