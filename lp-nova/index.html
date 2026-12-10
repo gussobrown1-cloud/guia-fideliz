@@ -911,8 +911,8 @@ fgEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{fgEl.
 drawFaq(fgs[0]);
 
 // níveis (sem preço nesta página)
-const attrs=["Suas campanhas","Vitrine no app","Banner","Novidades no app","Campanhas da rede","Unidades"];
-const plans=[["Bronze",1,["Envio padrão","Rodízio padrão","Não incluído","1 por mês","Participa","1"]],["Prata",2,["Prioridade alta","Prioridade no rodízio","1 espaço","2 a 4 por mês","Participa em destaque","Até 2"]],["Platina",3,["Prioridade máxima, com envio exclusivo","Posição fixa de destaque","Espaço premium","Prioridade","Ajuda a criar, com a sua marca","Várias"]]];
+const attrs=["Campanhas publicadas no app","Notificações no celular dos clientes","Banner no app","Novidades no app","Campanhas da rede","Ações de engajamento"];
+const plans=[["Bronze",1,["1 por mês","500 por mês","Não incluído","1 por mês","Participa","1 por mês"]],["Prata",2,["2 por mês","1.000 por mês","1 banner","2 por mês","Participa em destaque","2 por mês"]],["Platina",3,["4 por mês","2.000 por mês","2 banners","4 por mês","Ajuda a criar, com a sua marca","4 por mês"]]];
 document.getElementById('plans').innerHTML=plans.map((p,k)=>'<div class="plan'+(k===0?' on':'')+(k===2?' top3':'')+'" role="tabpanel"><div class="ph"><h3>'+p[0]+'</h3><span class="meter" aria-hidden="true">'+[1,2,3].map(n=>'<i class="'+(n<=p[1]?'f':'')+'"></i>').join('')+'</span></div><ul>'+p[2].map((v,i)=>'<li><i>'+attrs[i]+'</i><b'+(v==='Não incluído'?' class="no"':'')+'>'+v+'</b></li>').join('')+'</ul></div>').join('');
 const tabs=document.querySelectorAll('.tabs button'),cards=document.querySelectorAll('.plan');
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',t===b));cards.forEach((c,i)=>c.classList.toggle('on',i==b.dataset.p));}));
